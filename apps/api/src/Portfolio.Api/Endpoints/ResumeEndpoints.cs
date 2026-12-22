@@ -10,8 +10,8 @@ public static class ResumeEndpoints
                 Results.Content(await resume.GetJsonAsync(ct), "application/json"))
             .WithName("GetResume")
             .WithTags("Content")
-            .WithSummary("Structured resume JSON + PDF link")
-            .WithDescription("Served verbatim from content/resume.json in the repo. My resume is an API endpoint — the PDF at `pdf` is the human-readable fallback.");
+            .WithSummary("Structured resume JSON")
+            .WithDescription("Served verbatim from content/resume.json in the repo. My resume is an API endpoint.");
 
         return app;
     }

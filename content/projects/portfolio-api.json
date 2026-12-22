@@ -6,6 +6,6 @@
   "stack": ["dotnet", "csharp", "efcore", "sqlite", "docker"],
   "repoUrl": "https://github.com/emranmho/portfolio",
   "liveUrl": "https://api.emran.blog/docs",
-  "featured": true,
-  "order": 1
+  "featured": false,
+  "order": 6
 }

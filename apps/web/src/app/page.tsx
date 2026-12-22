@@ -29,15 +29,20 @@ export default async function HomePage() {
             Mohammodullah Emran
           </h1>
           <p className="mt-1 font-mono text-lg text-text-dim">
-            Software Engineer — (SRE)
+            Software Engineer (Site Reliability) | .NET, Azure, Distributed Systems
           </p>
           <p className="mt-4 max-w-md leading-relaxed text-text-dim">
-            I build observable, honestly-documented backend systems. The
-            backend <span className="text-accent">is</span> the portfolio —
-            this site is a thin client of a real, production-deployed .NET
-            API, and every metric on it is real.
+            Software Engineer (Site Reliability) with 4+ years building and
+            running production .NET systems on Azure. At ReliSource I keep six
+            microservices reliable for a US-based product and led a
+            60,000-user identity migration to Okta with zero data loss.
+            Co-founder of SoftRitual, where I lead a three-person team running
+            two live products: an e-commerce platform handling about 200 orders
+            a month and a lending app for web and Android.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
+            {/* TODO(emran): replace with the latest PDF exported from Reactive Resume
+                (a web copy without phone or street address), then restore this link.
             <a
               href="/resume.pdf"
               download="Mohammodullah_Emran_Resume.pdf"
@@ -45,6 +50,7 @@ export default async function HomePage() {
             >
               resume ↓
             </a>
+            */}
             <Button href="https://github.com/emranmho" variant="ghost">
               github ↗
             </Button>

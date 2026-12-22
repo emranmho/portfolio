@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "emran.blog — the backend is the portfolio";
+export const alt = "Mohammodullah Emran | Software Engineer (Site Reliability)";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -61,7 +61,7 @@ export default function OpenGraphImage() {
               Mohammodullah Emran
             </div>
             <div style={{ display: "flex", marginTop: 16, fontSize: 36, color: "#8A938F" }}>
-              Software Engineer — the backend is the portfolio
+              Software Engineer (Site Reliability)
             </div>
             <div style={{ display: "flex", marginTop: "auto", fontSize: 28, color: "#4ADE80" }}>
               emran.blog ▊

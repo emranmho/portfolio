@@ -20,6 +20,8 @@ interface Whoami {
   api: string;
   docs: string;
   github: string;
+  linkedin: string;
+  devto: string;
   email: string;
   focus: string[];
   message: string;
@@ -68,10 +70,13 @@ function render(whoami: Whoami | null, metrics: MetricsSummary | null): string {
     lines.push(`${GREEN}api${RESET}      ${whoami.api}`);
     lines.push(`${GREEN}docs${RESET}     ${whoami.docs}`);
     lines.push(`${GREEN}github${RESET}   ${whoami.github}`);
+    lines.push(`${GREEN}linkedin${RESET} ${whoami.linkedin}`);
+    lines.push(`${GREEN}dev.to${RESET}   ${whoami.devto}`);
     lines.push(`${GREEN}email${RESET}    ${whoami.email}`);
-    lines.push(`${GREEN}resume${RESET}   ${whoami.site}/resume.pdf ${DIM}(or curl ${whoami.api}/api/resume)${RESET}`);
+    // TODO(emran): replace with the latest PDF exported from Reactive Resume, then list ${whoami.site}/resume.pdf here again.
+    lines.push(`${GREEN}resume${RESET}   ${whoami.api}/api/resume`);
   } else {
-    lines.push(`${YELLOW}Mohammodullah Emran${RESET} ${DIM}—${RESET} Software Engineer — SRE`);
+    lines.push(`${YELLOW}Mohammodullah Emran${RESET} ${DIM}—${RESET} Software Engineer (Site Reliability)`);
     lines.push(`${DIM}${API_BASE_URL} unreachable — static fallback.${RESET}`);
   }
 

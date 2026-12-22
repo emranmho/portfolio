@@ -1,81 +1,118 @@
 {
   "name": "Mohammodullah Emran",
   "role": "Software Engineer (Site Reliability)",
+  "tagline": "Software Engineer (Site Reliability) | .NET, Azure, Distributed Systems",
   "location": "Dhaka, Bangladesh",
-  "email": "emran2300@gmail.com",
+  "email": "mhoemran@gmail.com",
   "github": "https://github.com/emranmho",
   "linkedin": "https://www.linkedin.com/in/emranmho",
-  "pdf": "https://emran.blog/resume.pdf",
-  "summary": "Software engineer with 4+ years building production backend services in C#/.NET and React/TypeScript. Strong in REST API design, microservices, SQL Server performance tuning, and Azure cloud services — recently migrated 80k+ user identities to Okta with zero data loss.",
+  "devto": "https://dev.to/mohammodullah_emran_ceec4",
+  "summary": "Software Engineer (Site Reliability) with 4+ years building and running production .NET systems on Azure. At ReliSource I keep six microservices reliable for a US-based product and led a 60,000-user identity migration to Okta with zero data loss. Co-founder of SoftRitual, where I lead a three-person team running two live products: an e-commerce platform handling about 200 orders a month and a lending app for web and Android.",
   "experience": [
     {
       "role": "Software Engineer (Site Reliability)",
       "company": "ReliSource",
-      "period": "Sept 2024 — present",
+      "location": "Remote (US-based)",
+      "period": "Sep 2024 – Present",
       "highlights": [
-        "Design and maintain 6+ .NET Core microservices on Azure Service Bus and App Services, improving reliability by 25%.",
-        "Migrated 80k+ user identities from a legacy Sentry DB to Okta (.NET 10, Dapper, Polly) with zero data loss.",
-        "Tuned SQL Server indexing and stored procedures, cutting average query time by ~40% on high-traffic tables — see the war-story article.",
-        "Own production observability (New Relic, Application Insights, Seq), improving incident detection and triage.",
-        "Maintain Docker-based CI/CD in Azure DevOps, cutting deployment cycle from 45 to 30 minutes."
+        "Built a .NET 10 batch migration system for a clinical-research platform that moved 60,000+ user accounts to Okta in a single run with zero data loss, using Dapper, OAuth 2.0 client credentials with cached tokens, and Polly retries with idempotent reprocessing.",
+        "Own six .NET microservices communicating over Azure Service Bus; added dead-letter queue monitoring and Polly circuit breakers, reducing error rate by about 25% against the Application Insights baseline.",
+        "Fixed N+1 queries and redesigned composite indexes and stored procedures across three high-traffic services, cutting average SQL Server query time by 40% (850 ms → 510 ms).",
+        "Built observability with New Relic, Application Insights and Seq (dashboards, alert rules), cutting MTTR by about 20%; write post-mortems and runbooks for recurring failures.",
+        "Redesigned multi-stage Docker builds in Azure DevOps with parallel tests and NuGet layer caching, cutting deployments from 45 to 30 minutes."
+      ]
+    },
+    {
+      "role": "Co-Founder & Lead Engineer",
+      "company": "SoftRitual",
+      "location": "Dhaka (part-time)",
+      "period": "Dec 2025 – Present",
+      "highlights": [
+        "Lead a three-person team building and running two production products; own architecture, code review and CI/CD with GitHub Actions and Docker, backed by 2,100+ automated tests.",
+        "ClothStore (ahdapparels.store): e-commerce storefront and back office handling 180–200 orders a month since July 2026; .NET 10 API, Next.js 16 and PostgreSQL, with race-safe checkout (idempotency keys, advisory locks, optimistic concurrency) and 65-permission access control.",
+        "LendR: two-party lending and budget tracker for web and Android used by 85 active users; ASP.NET Core 10, React 19 and PostgreSQL, with serializable transactions that block concurrent overpayments and rotating device tokens for fingerprint sign-in.",
+        "StockLine: inventory system for our stock business; with one other developer, led its move from a legacy ASP.NET MVC app to a Clean Architecture ASP.NET Core 10 API and React 19 SPA on PostgreSQL, with Docker and Playwright tests."
       ]
     },
     {
       "role": "Software Engineer",
       "company": "BizzNTek Ltd.",
-      "period": "May 2023 — Sept 2024",
+      "location": "Dhaka, Bangladesh",
+      "period": "May 2023 – Sep 2024",
       "highlights": [
-        "Developed RESTful APIs in ASP.NET Core for high-traffic web apps, improving page load times by 30%.",
-        "Built core modules of Altios, a workforce management platform serving 2,000+ users, cutting manual tasks by ~40%.",
-        "Integrated Dynamics 365 Business Central APIs for financial analytics with cross-functional teams in Agile sprints.",
-        "Led migration from legacy .NET Framework to .NET 8, cutting Azure hosting costs — see the war-story article."
+        "Built core modules of Altios, BizzNTek's workforce-management platform serving 6,000+ users (SOW spend monitoring, project assignment), cutting manual work by about 40%.",
+        "Led migration of a multi-tenant SaaS app from ASP.NET MVC 4 (.NET Framework) to .NET 8, refactoring DI and HTTP clients (IHttpClientFactory) with a zero-downtime blue-green cutover and cutting Azure hosting cost 15%.",
+        "Built an asynchronous order-processing pipeline on Azure Service Bus with dead-letter monitoring and Polly retries, raising throughput by about 20% under peak load.",
+        "Implemented structured logging with Serilog and Application Insights using correlation IDs, reducing undiagnosed production failures by about 35%."
       ]
     },
     {
       "role": "Software Engineer",
       "company": "Apurba Global",
-      "period": "Apr 2022 — May 2023",
+      "location": "Dhaka, Bangladesh",
+      "period": "Nov 2022 – May 2023",
       "highlights": [
-        "Built \"Alo-Bangla Screen Reader,\" a Windows tool that reads text aloud for visually impaired users, for the Government of Bangladesh under the ICT Ministry (C#, UI Automation, Win32 DLL).",
-        "Integrated custom IAccessible and Win32 DLL wrappers, raising accessibility compliance from 60% to 90%."
+        "Built the Bangla Screen Reader with Win32 UI Automation APIs, custom IAccessible COM wrappers and native DLL interop, bringing WCAG-compliant accessibility to 1,000+ visually impaired users.",
+        "Raised accessibility API compatibility from 60% to 90% across modern .NET UI controls.",
+        "Ran backlog grooming and sprint planning in a five-person team using Jira."
       ]
     }
   ],
   "projects": [
     {
-      "name": "LendR",
-      "stack": [".NET 10", "React 19", "TypeScript", "PostgreSQL", "SignalR", "Docker"],
+      "name": "ClothStore",
+      "stack": ["C#", "ASP.NET Core", "Entity Framework Core", "PostgreSQL", "Next.js", "React.js", "TypeScript", "Docker", "GitHub Actions"],
       "highlights": [
-        "Lending/borrowing tracker with dual transaction modes, built on Vertical Slice Architecture (FastEndpoints + MediatR).",
-        "Real-time SignalR notifications, pluggable multi-cloud storage (Oracle OCI / local), self-hosted VPS deployment."
+        "The cash-on-delivery storefront and back office for AHD Apparels (ahdapparels.store), live since July 2026 and handling 180–200 orders a month.",
+        ".NET 10 minimal API organized as vertical slices: 192 endpoints over a 41-table PostgreSQL database."
       ]
     },
     {
-      "name": "ClothStore",
-      "stack": [".NET 10 MVC", "PostgreSQL", "EF Core", "Docker", "OpenTelemetry", "xUnit"],
+      "name": "LendR",
+      "stack": ["ASP.NET Core", "C#", "PostgreSQL", "Entity Framework Core", "React.js", "TypeScript", "Docker", "GitHub Actions", "Android"],
       "highlights": [
-        "Full e-commerce platform with 4-role RBAC, dual-mode cart (guest + authenticated), and public order tracking.",
-        "Observability with Serilog + Seq + OpenTelemetry, PDF invoicing (QuestPDF), email (MailKit), xUnit tests."
+        "A web and Android app for tracking money lent and borrowed, where both sides confirm each loan, plus personal expenses and budgets.",
+        "Live with 85 active users; Google Play release planned."
+      ]
+    },
+    {
+      "name": "StockLine",
+      "stack": ["ASP.NET Core", "C#", "React.js", "TypeScript", "PostgreSQL", "Entity Framework Core", "Docker", "Clean Architecture", "REST APIs", "Playwright"],
+      "highlights": [
+        "With one other developer, led the move from a legacy ASP.NET MVC app to a Clean Architecture API with MediatR vertical slices and Carter minimal APIs."
+      ]
+    },
+    {
+      "name": "Cleanout",
+      "stack": ["Go", "Command-Line Interface"],
+      "highlights": [
+        "A command-line tool that deletes temp and log files older than a set age, with a dry-run mode and its own log cleanup. Built to learn Go."
+      ]
+    },
+    {
+      "name": "MovieRestApi",
+      "stack": ["ASP.NET Core", "REST APIs", "Dapper", "PostgreSQL"],
+      "highlights": [
+        "Dometrain course project: a REST API built while completing Nick Chapsas's \"From Zero to Hero: REST APIs in .NET\"."
       ]
     }
   ],
   "education": {
     "school": "American International University-Bangladesh (AIUB)",
-    "location": "Dhaka, Bangladesh",
-    "degree": "Bachelor of Science, Computer Science & Engineering",
-    "gpa": "3.63",
-    "period": "2019 — 2022",
+    "degree": "B.Sc. in Computer Science & Engineering",
+    "gpa": "3.63 / 4.00",
+    "period": "2019 – 2022",
+    "activities": ["Member, AIUB Computer Club"],
     "certificates": [
-      "Full Stack Observability Practitioner (New Relic, Nov 2024)",
-      "SQL Intermediate (HackerRank)"
+      "New Relic Verified Foundation · New Relic · December 2026 (valid until December 2028)"
     ]
   },
   "skills": [
-    "C#", ".NET 8/10", "ASP.NET Core", "Web API", "MVC", "Entity Framework Core", "LINQ", "Dapper", "SignalR", "Microservices",
-    "React", "TypeScript", "JavaScript", "HTML5", "CSS3",
-    "Azure (App Services, Functions, Service Bus, AKS)", "Oracle OCI", "Docker", "Kubernetes", "Azure DevOps", "GitHub Actions",
-    "SQL Server", "PostgreSQL", "MongoDB", "Redis",
-    "New Relic", "Application Insights", "OpenTelemetry", "Serilog", "Seq", "xUnit", "Moq",
-    "Git", "Agile/Scrum", "SOLID", "Design Patterns"
+    "Backend: C#, .NET 10/8, ASP.NET Core (Web API, Minimal APIs), Entity Framework Core, Dapper, MediatR, LINQ",
+    "Cloud & DevOps: Azure (App Services, Functions, Service Bus, Azure SQL, Key Vault), Docker, Azure DevOps, GitHub Actions",
+    "Databases: SQL Server, PostgreSQL; query tuning and indexing",
+    "Reliability & Security: Polly, New Relic, Application Insights, Seq, Serilog, incident response; OAuth 2.0, Okta, JWT, RBAC",
+    "Frontend & Testing: React, Next.js, TypeScript; xUnit, Moq, Playwright",
+    "Architecture: Microservices, Vertical Slice Architecture, CQRS, event-driven messaging, idempotency and concurrency control"
   ]
 }

@@ -7,8 +7,9 @@ tags: [sql-server, performance, war-story]
 
 # How I cut SQL Server query time 40%
 
-Resume bullets compress badly. "Tuned SQL Server indexing and stored procedures, cutting
-average query time by ~40% on high-traffic tables" tells you nothing about *how* — and the
+Resume bullets compress badly. "Fixed N+1 queries and redesigned composite indexes and stored
+procedures across three high-traffic services, cutting average SQL Server query time by 40%
+(850 ms → 510 ms)" tells you nothing about *how* — and the
 how is the transferable part. This is the full version of that bullet, from my time on the
 site-reliability side of a .NET microservices stack at ReliSource.
 
@@ -76,7 +77,7 @@ Never trust a single warm-cache run. The before/after protocol:
 3. Compare the same week-slice after: p50/p95 duration, logical reads, plan stability.
 
 Net effect across the high-traffic tables this technique was applied to: average query time
-down **~40%**, measured from Query Store over real production workload, not a synthetic
+down **about 40%**, measured from Query Store over real production workload, not a synthetic
 benchmark — the number in the title.
 
 ## What I'd generalize

@@ -85,3 +85,5 @@ The honest section. Things the inventory missed:
 
 The same philosophy runs this site: [health-gated deploys, SHA verification, and rollback
 as a first-class step](/notes/how-this-portfolio-works) — just at portfolio scale.
+
+<!-- TODO(emran): unpublished. Confirm the cutover strategy (this draft says route-by-route strangler; the master profile says blue-green), correct it, then move back to content/articles/. -->

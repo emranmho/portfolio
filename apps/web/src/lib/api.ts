@@ -17,6 +17,8 @@ export interface Whoami {
   api: string;
   docs: string;
   github: string;
+  linkedin: string;
+  devto: string;
   email: string;
   focus: string[];
   message: string;

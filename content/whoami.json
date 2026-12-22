@@ -1,12 +1,14 @@
 {
-  "name": "Emran",
-  "role": "Backend Engineer — .NET",
-  "location": "Bangladesh",
+  "name": "Mohammodullah Emran",
+  "role": "Software Engineer (Site Reliability)",
+  "location": "Dhaka, Bangladesh",
   "site": "https://emran.blog",
   "api": "https://api.emran.blog",
   "docs": "https://api.emran.blog/docs",
   "github": "https://github.com/emranmho",
-  "email": "emran2300@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/emranmho",
+  "devto": "https://dev.to/mohammodullah_emran_ceec4",
+  "email": "mhoemran@gmail.com",
   "focus": [".NET", "C#", "distributed systems", "observability", "Go (learning)"],
   "message": "The backend is the portfolio. Everything on this site comes from this API — poke around: /docs"
 }
