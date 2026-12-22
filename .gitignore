@@ -43,3 +43,6 @@ Thumbs.db
 logs/
 *.log
 *.tmp
+
+# Private notes, never commit
+/Master profile*.md
