@@ -38,8 +38,8 @@ export default async function NotePage({
 
   if (!article) {
     return (
-      <p className="my-12 border border-border bg-surface p-4 font-mono text-sm text-err">
-        API unreachable — try again shortly.
+      <p className="my-12 border border-border bg-surface p-4 text-text-dim">
+        This article can&apos;t be loaded right now. Please try again shortly.
       </p>
     );
   }
@@ -47,19 +47,19 @@ export default async function NotePage({
   const html = await highlightArticleHtml(article.html);
 
   return (
-    <article className="py-12">
+    <article className="pb-24 pt-8">
       <Link
         href="/notes"
-        className="font-mono text-sm text-text-dim hover:text-accent"
+        className="text-text-dim hover:text-accent"
       >
-        ← /api/articles
+        ← All writing
       </Link>
 
-      <header className="mt-6 max-w-2xl">
-        <h1 className="font-mono text-3xl font-semibold leading-tight">
+      <header className="mt-6 max-w-[720px]">
+        <h1 className="text-[clamp(32px,4vw,44px)] font-semibold leading-[1.1] tracking-[-0.035em]">
           {article.title}
         </h1>
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-text-dim">
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[15px] text-text-dim">
           <span>{formatDate(article.publishedAtUtc)}</span>
           <span>{article.readingTimeMinutes} min read</span>
           <span className="flex gap-1.5">
@@ -71,7 +71,7 @@ export default async function NotePage({
       </header>
 
       <div
-        className="prose mt-8 max-w-2xl"
+        className="prose mt-8 max-w-[720px]"
         dangerouslySetInnerHTML={{ __html: html }}
       />
     </article>

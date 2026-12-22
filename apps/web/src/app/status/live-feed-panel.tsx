@@ -43,7 +43,7 @@ export function LiveFeedPanel() {
   return (
     <section className="mt-12">
       <div className="mb-4 flex items-baseline justify-between">
-        <h2 className="font-mono text-lg font-semibold">Live request feed</h2>
+        <h2 className="text-xl font-semibold">Live request feed</h2>
         <span className="flex items-center gap-2 font-mono text-xs text-text-dim">
           <span
             className={`inline-block h-2 w-2 rounded-full ${

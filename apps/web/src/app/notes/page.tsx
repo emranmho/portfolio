@@ -3,22 +3,19 @@ import { api } from "@/lib/api";
 import { ArticleCard } from "@/components/ArticleCard";
 
 export const metadata: Metadata = {
-  title: "Notes",
+  title: "Writing",
   description:
-    "Architecture write-ups and war stories, published via git push.",
+    "Notes on production problems, performance and software design.",
 };
 
 export default async function NotesPage() {
   const articles = await api.articles();
 
   return (
-    <div className="py-12">
-      <h1 className="font-mono text-2xl font-semibold">
-        <span className="text-accent">GET</span> /api/articles
-      </h1>
+    <div className="pb-24 pt-8">
+      <h1 className="text-[40px] font-semibold leading-[1.1] tracking-[-0.035em]">Writing</h1>
       <p className="mt-3 max-w-xl leading-relaxed text-text-dim">
-        Every note is a markdown file in the repo — publishing is{" "}
-        <code className="font-mono text-sm text-text">git push</code>. No CMS.
+        Notes on production problems, performance and software design.
       </p>
 
       {articles && articles.length > 0 ? (
@@ -28,8 +25,8 @@ export default async function NotesPage() {
           ))}
         </div>
       ) : (
-        <p className="mt-8 border border-border bg-surface p-4 font-mono text-sm text-text-dim">
-          {articles ? "[] — nothing published yet" : "API unreachable"}
+        <p className="mt-8 border border-border bg-surface p-4 text-text-dim">
+          {articles ? "Nothing published yet." : "Articles can't be loaded right now. Please try again shortly."}
         </p>
       )}
     </div>

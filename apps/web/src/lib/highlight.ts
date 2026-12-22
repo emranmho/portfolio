@@ -18,9 +18,9 @@ function unescapeHtml(s: string): string {
 
 export async function highlightCode(code: string, lang: string): Promise<string> {
   try {
-    return await codeToHtml(code, { lang, theme: "vitesse-dark" });
+    return await codeToHtml(code, { lang, theme: "github-light" });
   } catch {
-    return await codeToHtml(code, { lang: "text", theme: "vitesse-dark" });
+    return await codeToHtml(code, { lang: "text", theme: "github-light" });
   }
 }
 

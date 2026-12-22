@@ -81,7 +81,7 @@ export function StatusClient({ initial }: { initial: MetricsSummary | null }) {
 
       {/* Per-endpoint breakdown */}
       <section className="mt-12">
-        <h2 className="mb-4 font-mono text-lg font-semibold">Per endpoint</h2>
+        <h2 className="mb-4 text-xl font-semibold">Per endpoint</h2>
         {metrics.endpoints.length > 0 ? (
           <div className="overflow-x-auto border border-border">
             <table className="w-full border-collapse font-mono text-sm">
@@ -138,7 +138,7 @@ export function StatusClient({ initial }: { initial: MetricsSummary | null }) {
 
       {/* Deploy history */}
       <section className="mt-12">
-        <h2 className="mb-4 font-mono text-lg font-semibold">Deploys</h2>
+        <h2 className="mb-4 text-xl font-semibold">Deploys</h2>
         {metrics.deploys.length > 0 ? (
           <ol className="border border-border bg-surface font-mono text-sm">
             {metrics.deploys.slice(0, 10).map((d, i) => (

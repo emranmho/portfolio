@@ -1,5 +1,8 @@
 export function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", {
+  // The API sends UTC timestamps without a "Z"; without it, browsers and
+  // servers outside UTC would read them as local time and shift the day.
+  const utc = /(Z|[+-]\d\d:\d\d)$/.test(iso) ? iso : `${iso}Z`;
+  return new Date(utc).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",

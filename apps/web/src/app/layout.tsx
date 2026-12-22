@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { CommandPalette } from "@/components/CommandPalette";
 import "./globals.css";
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist",
   weight: ["400", "600"],
 });
 
@@ -38,8 +37,8 @@ const person = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://emran.blog"),
   title: {
-    default: "Mohammodullah Emran | Software Engineer (Site Reliability)",
-    template: "%s · emran.blog",
+    default: "Mohammodullah Emran · Software Engineer, Site Reliability",
+    template: "%s · Mohammodullah Emran",
   },
   description:
     "Software Engineer (Site Reliability) building and running .NET systems on Azure. Co-founder of SoftRitual. Based in Dhaka, Bangladesh.",
@@ -61,10 +60,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${inter.variable} ${jetbrainsMono.variable} flex min-h-screen flex-col antialiased`}
-      >
+    <html lang="en" className={`${geist.variable} ${jetbrainsMono.variable}`}>
+      <body className="flex min-h-screen flex-col antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -72,11 +69,10 @@ export default function RootLayout({
           }}
         />
         <Nav />
-        <main className="mx-auto w-full max-w-[1100px] flex-1 px-6">
+        <main className="mx-auto w-full max-w-[1160px] flex-1 px-6">
           {children}
         </main>
         <Footer />
-        <CommandPalette />
       </body>
     </html>
   );

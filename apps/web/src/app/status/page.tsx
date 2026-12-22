@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { api } from "@/lib/api";
 import { StatusClient } from "./status-client";
 
@@ -14,10 +15,15 @@ export default async function StatusPage() {
   const initial = await api.metrics();
 
   return (
-    <div className="py-12">
+    <div className="pb-24 pt-8">
       <header className="max-w-2xl">
-        <p className="font-mono text-sm text-accent">$ systemctl status api</p>
-        <h1 className="mt-2 font-mono text-3xl font-semibold">Status</h1>
+        <Link
+          href="/notes/how-this-portfolio-works"
+          className="text-text-dim hover:text-accent"
+        >
+          ← How this site is built
+        </Link>
+        <h1 className="mt-2 text-[40px] font-semibold leading-[1.1] tracking-[-0.035em]">Status</h1>
         <p className="mt-3 leading-relaxed text-text-dim">
           Every number below is measured by middleware in the API itself and
           persisted to SQLite — no Prometheus, no Grafana, no vendor. If the

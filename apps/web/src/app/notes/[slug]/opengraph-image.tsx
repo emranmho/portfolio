@@ -1,11 +1,11 @@
 import { ImageResponse } from "next/og";
 import { api } from "@/lib/api";
+import { profile } from "@/lib/profile";
 
 export const alt = "Article on emran.blog";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Per-article OG card: mono title on the terminal-dark background.
 export default async function OpenGraphImage({
   params,
 }: {
@@ -13,13 +13,11 @@ export default async function OpenGraphImage({
 }) {
   const { slug } = await params;
   let title = slug;
-  let tags: string[] = [];
   let readingTime = 0;
   try {
     const article = await api.article(slug);
     if (article) {
       title = article.title;
-      tags = article.tags;
       readingTime = article.readingTimeMinutes;
     }
   } catch {
@@ -34,61 +32,31 @@ export default async function OpenGraphImage({
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          backgroundColor: "#0B0E0D",
-          padding: 64,
-          fontFamily: "monospace",
+          backgroundColor: "#ffffff",
+          color: "#17181a",
+          padding: 72,
+          borderBottom: "20px solid #1d4ed8",
         }}
       >
-        <div style={{ display: "flex", fontSize: 30, color: "#4ADE80" }}>
-          $ cat notes/{slug}.md
-        </div>
-        <div
-          style={{
-            display: "flex",
-            marginTop: 40,
-            fontSize: title.length > 40 ? 56 : 68,
-            fontWeight: 700,
-            color: "#E6EAE8",
-            lineHeight: 1.15,
-          }}
-        >
-          {title}
-        </div>
-        <div style={{ display: "flex", gap: 16, marginTop: 32 }}>
-          {tags.map((t) => (
-            <div
-              key={t}
-              style={{
-                display: "flex",
-                border: "1px solid #222826",
-                borderRadius: 6,
-                padding: "6px 14px",
-                color: "#8A938F",
-                fontSize: 24,
-              }}
-            >
-              {t}
-            </div>
-          ))}
-          {readingTime > 0 && (
-            <div style={{ display: "flex", color: "#8A938F", fontSize: 24, padding: "6px 0" }}>
-              {readingTime} min read
-            </div>
-          )}
+        <div style={{ display: "flex", fontSize: 32, color: "#5a5d62" }}>
+          {profile.name}
         </div>
         <div
           style={{
             display: "flex",
             marginTop: "auto",
-            justifyContent: "space-between",
-            fontSize: 28,
+            fontSize: title.length > 40 ? 64 : 80,
+            lineHeight: 1.1,
+            letterSpacing: "-0.03em",
           }}
         >
-          <div style={{ display: "flex", color: "#4ADE80" }}>emran.blog ▊</div>
-          <div style={{ display: "flex", color: "#8A938F" }}>
-            served by a real .NET API
-          </div>
+          {title}
         </div>
+        {readingTime > 0 && (
+          <div style={{ display: "flex", marginTop: 28, fontSize: 30, color: "#5a5d62" }}>
+            {`${readingTime} min read`}
+          </div>
+        )}
       </div>
     ),
     size,

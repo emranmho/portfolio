@@ -47,7 +47,8 @@ a loading spinner for content. That's the entire production topology.
 ## Content is a git repository, not a CMS
 
 Articles are markdown files with YAML frontmatter, living in the same repo as the code.
-Projects are JSON files. At startup the API parses them with Markdig, renders HTML
+Projects
+are markdown files too. At startup the API parses them with Markdig, renders HTML
 server-side, and upserts everything into SQLite.
 
 Publishing this article was: write markdown, `git push`. CI runs the tests, the deploy
@@ -106,8 +107,7 @@ transactions) as pipeline stages, or a team that benefits from the uniformity.
 The status page could have been Prometheus + Grafana. Instead, a custom middleware records
 route, status code, and elapsed milliseconds for every request; a background service
 flushes per-minute aggregates (count, errors, p50/p95/p99) to SQLite every 30 seconds; and
-`GET /api/metrics` serves the summary that both the [status page](/status) and the home
-page render.
+`GET /api/metrics` serves the summary that the [status page](/status) renders.
 
 Two reasons. First, proportionality again: Prometheus + Grafana is two more containers,
 scrape configs, and dashboard JSON to serve one site's worth of metrics. Second — and this

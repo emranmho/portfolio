@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PlaygroundClient } from "./playground-client";
 
 export const metadata: Metadata = {
@@ -9,10 +10,15 @@ export const metadata: Metadata = {
 
 export default function PlaygroundPage() {
   return (
-    <div className="py-12">
+    <div className="pb-24 pt-8">
       <header className="max-w-2xl">
-        <p className="font-mono text-sm text-accent">$ ./playground</p>
-        <h1 className="mt-2 font-mono text-3xl font-semibold">Playground</h1>
+        <Link
+          href="/notes/how-this-portfolio-works"
+          className="text-text-dim hover:text-accent"
+        >
+          ← How this site is built
+        </Link>
+        <h1 className="mt-2 text-[40px] font-semibold leading-[1.1] tracking-[-0.035em]">Playground</h1>
         <p className="mt-3 leading-relaxed text-text-dim">
           Every request below hits the real production API from your browser —
           same rate limiter, same JWT validation, same metrics middleware that
