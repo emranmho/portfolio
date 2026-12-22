@@ -10,6 +10,7 @@
   --text-dim: #5a5d62;
   --accent: #1d4ed8;
   --accent-hover: #1e3a8a;
+  --ok: #15803d;
   --warn: #b45309;
   --err: #b91c1c;
 }
@@ -23,6 +24,7 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-control: var(--control);
+  --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-err: var(--err);
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
