@@ -3,6 +3,8 @@ name: api
 on:
   push:
     branches: [main]
+    tags:
+      - "v*"
     paths:
       - "apps/api/**"
       - "content/**"
@@ -10,6 +12,7 @@ on:
 
 jobs:
   test:
+    if: github.ref_type != 'tag'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -28,7 +31,7 @@ jobs:
         run: dotnet test apps/api/Portfolio.slnx --no-build -c Release
 
   deploy:
-    needs: test
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Dokploy deploy
