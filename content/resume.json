@@ -7,7 +7,7 @@
   "github": "https://github.com/emranmho",
   "linkedin": "https://www.linkedin.com/in/emranmho",
   "devto": "https://dev.to/mohammodullah_emran_ceec4",
-  "summary": "Software Engineer (Site Reliability) with 4+ years building and running production .NET systems on Azure. At ReliSource I keep six microservices reliable for a US-based product and led a 60,000-user identity migration to Okta with zero data loss. Co-founder of SoftRitual, where I lead a three-person team running two live products: an e-commerce platform handling about 200 orders a month and a lending app for web and Android.",
+  "summary": "Software Engineer (Site Reliability) with 4+ years building and running production .NET systems on Azure. At ReliSource I keep six microservices reliable for a US-based product and led a 60,000-user identity migration to Okta with zero data loss. Co-founder of SoftRitual, where I lead a four-person team running two live products: an e-commerce platform handling about 200 orders a month and a lending app for web and Android.",
   "experience": [
     {
       "role": "Software Engineer (Site Reliability)",
@@ -28,7 +28,7 @@
       "location": "Dhaka (part-time)",
       "period": "Dec 2025 – Present",
       "highlights": [
-        "Lead a three-person team building and running two production products; own architecture, code review and CI/CD with GitHub Actions and Docker, backed by 2,100+ automated tests.",
+        "Lead a four-person team building and running two production products; own architecture, code review and CI/CD with GitHub Actions and Docker, backed by 2,100+ automated tests.",
         "ClothStore (ahdapparels.store): e-commerce storefront and back office handling 180–200 orders a month since July 2026; .NET 10 API, Next.js 16 and PostgreSQL, with race-safe checkout (idempotency keys, advisory locks, optimistic concurrency) and 65-permission access control.",
         "LendR: two-party lending and budget tracker for web and Android used by 85 active users; ASP.NET Core 10, React 19 and PostgreSQL, with serializable transactions that block concurrent overpayments and rotating device tokens for fingerprint sign-in.",
         "StockLine: inventory system for our stock business; with one other developer, led its move from a legacy ASP.NET MVC app to a Clean Architecture ASP.NET Core 10 API and React 19 SPA on PostgreSQL, with Docker and Playwright tests."
@@ -87,13 +87,6 @@
       "stack": ["Go", "Command-Line Interface"],
       "highlights": [
         "A command-line tool that deletes temp and log files older than a set age, with a dry-run mode and its own log cleanup. Built to learn Go."
-      ]
-    },
-    {
-      "name": "MovieRestApi",
-      "stack": ["ASP.NET Core", "REST APIs", "Dapper", "PostgreSQL"],
-      "highlights": [
-        "Dometrain course project: a REST API built while completing Nick Chapsas's \"From Zero to Hero: REST APIs in .NET\"."
       ]
     }
   ],

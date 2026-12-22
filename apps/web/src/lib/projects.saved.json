@@ -1,0 +1,220 @@
+[
+  {
+    "slug": "okta-migration",
+    "name": "Okta migration",
+    "summary": "A clinical-research platform needed a new sign-in provider without losing a single account. I led the migration and built the batch system behind it, so a failed step could be retried safely.",
+    "repoUrl": null,
+    "liveUrl": null,
+    "topPosition": 1,
+    "details": {
+      "company": "ReliSource",
+      "role": "Led the migration, built the system",
+      "builtWith": ".NET 10, Dapper, Polly, OAuth 2.0",
+      "stat": {
+        "value": "60,000+",
+        "large": true
+      },
+      "result": "accounts moved in one run, with zero data loss",
+      "diagram": {
+        "label": "Accounts go from the old sign-in through a batch system with safe retries to Okta",
+        "rows": [
+          [
+            {
+              "title": "Old sign-in",
+              "note": "60,000+ accounts",
+              "highlight": false
+            }
+          ],
+          [
+            {
+              "title": "Batch system",
+              "note": "retries safely",
+              "highlight": true
+            }
+          ],
+          [
+            {
+              "title": "Okta",
+              "note": "zero lost",
+              "highlight": false
+            }
+          ]
+        ]
+      },
+      "points": [
+        {
+          "title": "Sending an account twice does no harm",
+          "text": "When a request fails halfway, you often can't tell whether it arrived. Processing is repeatable, so any account can safely be sent again."
+        },
+        {
+          "title": "Temporary failures are retried",
+          "text": "The batch system waits and tries again, so a brief network or service problem doesn't stop the run."
+        },
+        {
+          "title": "Access tokens are reused",
+          "text": "The system signs in to Okta as an application and keeps its token, instead of asking for a new one with every request."
+        }
+      ]
+    },
+    "descriptionHtml": "<h2 id=\"the-problem\">The problem</h2>\n<p>The platform's users had to move from an older sign-in system to Okta. In a move like this, one missing account is one person who may not be able to sign in, so &quot;mostly worked&quot; was not good enough.</p>\n<h2 id=\"how-the-migration-ran\">How the migration ran</h2>\n<p>I built a batch system in .NET 10, with Dapper for the database work. It signs in to Okta as an application, using OAuth 2.0 client credentials, and keeps its access token so it doesn't have to ask for a new one with every request.</p>\n<p>Across 60,000+ accounts, some requests can be expected to fail for a moment. Polly retries those automatically, so a short network or service problem doesn't stop the run.</p>\n<h2 id=\"why-retries-had-to-be-safe\">Why retries had to be safe</h2>\n<p>Retrying only helps if sending something twice does no harm. When a request fails halfway, you often can't tell whether it arrived. If a second attempt could create a duplicate or overwrite good data, every retry would be a new risk.</p>\n<p>So processing is idempotent: sending the same account again gives the same result as sending it once. After any failure, the safe answer is always to send it again.</p>\n<h2 id=\"the-result\">The result</h2>\n<p>All 60,000+ accounts moved to Okta in a single run, with zero data loss.</p>\n"
+  },
+  {
+    "slug": "clothstore",
+    "name": "ClothStore",
+    "summary": "The shop and back office for AHD Apparels, a cash-on-delivery business. I lead the team and wrote most of the code. If a customer taps twice on a slow connection, they still get one order.",
+    "repoUrl": null,
+    "liveUrl": "https://ahdapparels.store",
+    "topPosition": 2,
+    "details": {
+      "company": "SoftRitual",
+      "role": "Lead the team, wrote most of the code",
+      "builtWith": ".NET 10, PostgreSQL, Next.js, Docker",
+      "stat": {
+        "value": "180–200",
+        "large": false
+      },
+      "result": "orders a month, live since July 2026",
+      "diagram": {
+        "label": "Two identical checkout requests produce one order",
+        "rows": [
+          [
+            {
+              "title": "Checkout",
+              "note": "first tap",
+              "highlight": false
+            },
+            {
+              "title": "Checkout",
+              "note": "second tap",
+              "highlight": false
+            }
+          ],
+          [
+            {
+              "title": "One order",
+              "note": "never a duplicate",
+              "highlight": true
+            }
+          ]
+        ]
+      },
+      "points": [
+        {
+          "title": "One order, even with two taps",
+          "text": "A repeated checkout request returns the original order instead of creating a second one."
+        },
+        {
+          "title": "Stock and coupons stay correct",
+          "text": "When two customers order at the same moment, they can't both take the last item or the same coupon."
+        },
+        {
+          "title": "Staff access changes at once",
+          "text": "There are 65 separate permissions, checked live, so removing someone's access takes effect immediately."
+        },
+        {
+          "title": "Tested before every release",
+          "text": "850+ automated tests, with releases automated through GitHub Actions and Docker."
+        }
+      ]
+    },
+    "descriptionHtml": "<h2 id=\"the-problem\">The problem</h2>\n<p>AHD Apparels sells clothes online and takes payment in cash on delivery. The shop needed a storefront for customers and a back office for staff, and it had to stay correct when connections are slow and several people order at once.</p>\n<p>The easiest mistake to make is a duplicate order. A customer taps the order button, nothing seems to happen, and they tap again.</p>\n<h2 id=\"how-checkout-avoids-duplicate-orders\">How checkout avoids duplicate orders</h2>\n<p>Each checkout request is reduced to a short fingerprint, called a hash. Two taps on the same order produce the same fingerprint, so the system can recognize the second one as a repeat.</p>\n<p>A PostgreSQL advisory lock makes identical requests wait for each other, even if they arrive at the same moment. The first one creates the order. The second one finds it and returns it, so the customer sees one normal confirmation.</p>\n<h2 id=\"keeping-stock-and-coupons-correct\">Keeping stock and coupons correct</h2>\n<p>Stock uses optimistic concurrency. Before saving a change, the system checks that the stock hasn't changed since it was read. If another order got there first, the change is refused instead of selling the same item twice.</p>\n<p>A coupon is checked and claimed in a single step, so two orders can't both use the last one.</p>\n<h2 id=\"how-its-built\">How it's built</h2>\n<p>The backend is a .NET 10 minimal API with 192 endpoints over a 41-table PostgreSQL database. It is organized as vertical slices, so the code for each feature stays together.</p>\n<p>There are two Next.js 16 apps in front of it. Both talk to the API through their own server, a design called Backend-for-Frontend, so API tokens never reach the browser.</p>\n<h2 id=\"testing-and-releases\">Testing and releases</h2>\n<p>More than 850 automated tests back each release, and GitHub Actions and Docker handle the release itself. The shop has been live since July 2026 and handles 180–200 orders a month.</p>\n"
+  },
+  {
+    "slug": "lendr",
+    "name": "LendR",
+    "summary": "A web and Android app for money lent between people. Both sides confirm each loan, and two payments at the same moment can never exceed the balance. I lead the build.",
+    "repoUrl": null,
+    "liveUrl": null,
+    "topPosition": 3,
+    "details": {
+      "company": "SoftRitual",
+      "role": "Lead the build",
+      "builtWith": ".NET 10, PostgreSQL, React, Android",
+      "stat": null,
+      "result": "85 active users, with a Google Play release planned.",
+      "diagram": {
+        "label": "Lender and borrower both confirm one shared record",
+        "rows": [
+          [
+            {
+              "title": "Lender",
+              "note": "confirms",
+              "highlight": false
+            },
+            {
+              "title": "Borrower",
+              "note": "confirms",
+              "highlight": false
+            }
+          ],
+          [
+            {
+              "title": "One record",
+              "note": "shared by both",
+              "highlight": true
+            }
+          ]
+        ]
+      },
+      "points": [
+        {
+          "title": "Both people agree on every loan",
+          "text": "The other person approves or rejects each loan, and either side can record part payments."
+        },
+        {
+          "title": "Payments can't exceed the balance",
+          "text": "Even if two payments are made at the same moment, together they can't come to more than is owed."
+        },
+        {
+          "title": "Sign in with a password, Google or fingerprint",
+          "text": "Device tokens change with use, and a reused token is detected."
+        },
+        {
+          "title": "One codebase for web and Android",
+          "text": "Both come from the same React and TypeScript code, backed by 1,300+ automated tests."
+        }
+      ]
+    },
+    "descriptionHtml": "<h2 id=\"the-problem\">The problem</h2>\n<p>When people lend each other money, each side keeps their own memory of it. LendR gives both of them one shared record that they have both agreed to. It also tracks personal expenses and budgets.</p>\n<h2 id=\"two-people-one-record\">Two people, one record</h2>\n<p>A loan involves two people, so one person can't simply declare it. When someone records a loan, the other person approves or rejects it. After that, either side can record part payments against the same balance.</p>\n<h2 id=\"stopping-payments-from-exceeding-the-balance\">Stopping payments from exceeding the balance</h2>\n<p>Because either side can record a payment, two can arrive at the same moment. If each one checked the balance separately, both could look fine, and together they could come to more than is owed.</p>\n<p>LendR records payments in serializable transactions. The database treats simultaneous payments as if they happened one after the other, so the second is always checked against the balance the first one left.</p>\n<h2 id=\"signing-in-safely\">Signing in safely</h2>\n<p>People can sign in with a password, Google or a fingerprint. For fingerprint sign-in, the device holds a token that is replaced as it is used. If an old token appears again, it may have been copied, and the system detects it.</p>\n<h2 id=\"how-its-built\">How it's built</h2>\n<p>The backend uses ASP.NET Core 10, EF Core and PostgreSQL. Its 110 REST endpoints are organized as vertical slices with MediatR, so the code for each feature stays together.</p>\n<p>The web and Android apps come from one React and TypeScript codebase. A custom Android plugin lets the app install verified updates from inside the app.</p>\n<h2 id=\"testing-and-releases\">Testing and releases</h2>\n<p>GitHub Actions runs the tests, deploys versioned Docker images and builds the signed Android app. There are more than 1,300 automated tests. LendR has 85 active users, and a Google Play release is planned.</p>\n"
+  },
+  {
+    "slug": "stockline",
+    "name": "StockLine",
+    "summary": "An inventory system for our stock business. I led its modernization in a two-person team: all nine feature areas moved from a legacy ASP.NET MVC app to a .NET 10 API and a React front end on PostgreSQL.",
+    "repoUrl": null,
+    "liveUrl": null,
+    "topPosition": null,
+    "details": null,
+    "descriptionHtml": ""
+  },
+  {
+    "slug": "cleanout",
+    "name": "Cleanout",
+    "summary": "A small command-line tool, written in Go, that deletes old temp and log files. I built it to learn Go.",
+    "repoUrl": "https://github.com/emranmho/cleanout",
+    "liveUrl": null,
+    "topPosition": null,
+    "details": null,
+    "descriptionHtml": ""
+  },
+  {
+    "slug": "portfolio-api",
+    "name": "This website's API",
+    "summary": "The .NET API behind this website, which I built and look after. You can send it real requests from your browser, or see how it is performing right now.",
+    "repoUrl": "https://github.com/emranmho/portfolio",
+    "liveUrl": "https://api.emran.blog/docs",
+    "topPosition": null,
+    "details": null,
+    "descriptionHtml": ""
+  },
+  {
+    "slug": "portfolio-web",
+    "name": "This website",
+    "summary": "The pages you are looking at, built with Next.js and TypeScript. They keep working even when the API is down.",
+    "repoUrl": "https://github.com/emranmho/portfolio",
+    "liveUrl": "https://emran.blog",
+    "topPosition": null,
+    "details": null,
+    "descriptionHtml": ""
+  }
+]

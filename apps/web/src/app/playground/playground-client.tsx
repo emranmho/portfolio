@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { PUBLIC_API_BASE_URL } from "@/lib/api";
 import { JsonViewer } from "@/components/JsonViewer";
 import { Badge } from "@/components/Badge";
@@ -15,20 +15,21 @@ interface Endpoint {
 
 // The public contract, minus /docs (a page, not JSON).
 const ENDPOINTS: Endpoint[] = [
-  { method: "GET", path: "/api/health", note: "liveness + version + git SHA" },
-  { method: "GET", path: "/api/whoami", note: "identity payload" },
-  { method: "GET", path: "/api/resume", note: "structured resume JSON" },
-  { method: "GET", path: "/api/projects", note: "project list — try ?stack=dotnet" },
-  { method: "GET", path: "/api/v2/projects", note: "v2: paginated envelope — versioning demo" },
-  { method: "GET", path: "/api/articles", note: "article metadata, date desc" },
-  { method: "GET", path: "/api/articles/hello-world", note: "CQRS/MediatR demo #1" },
-  { method: "GET", path: "/api/search?q=sqlite", note: "full-text search — SQLite FTS5" },
-  { method: "GET", path: "/api/metrics", note: "CQRS/MediatR demo #2 — real observability" },
-  { method: "POST", path: "/api/auth/token", note: "issues a 15-min demo JWT" },
-  { method: "GET", path: "/api/secret", note: "JWT-protected — 401 is the demo" },
+  { method: "GET", path: "/api/health", note: "Is the API running, and which version?" },
+  { method: "GET", path: "/api/whoami", note: "A short profile" },
+  { method: "GET", path: "/api/resume", note: "My resume as data" },
+  { method: "GET", path: "/api/projects", note: "All projects" },
+  { method: "GET", path: "/api/v2/projects", note: "Version 2, with pages" },
+  { method: "GET", path: "/api/articles", note: "All articles, newest first" },
+  { method: "GET", path: "/api/articles/hello-world", note: "One article" },
+  { method: "GET", path: "/api/search?q=sqlite", note: "Search for “sqlite”" },
+  { method: "GET", path: "/api/metrics", note: "Live performance numbers" },
+  { method: "POST", path: "/api/auth/token", note: "Get a demo token, valid for 15 minutes" },
+  { method: "GET", path: "/api/secret", note: "Refuses you without a token" },
 ];
 
 const SECRET = ENDPOINTS.find((e) => e.path === "/api/secret")!;
+const WHOAMI = ENDPOINTS.find((e) => e.path === "/api/whoami")!;
 const AUTH_TOKEN = ENDPOINTS.find((e) => e.path === "/api/auth/token")!;
 
 interface RunResult {
@@ -71,6 +72,20 @@ function statusTone(status: number): "accent" | "warn" | "err" {
   return "err";
 }
 
+/** Status 0 means the request never got an answer. */
+function unreachable(endpoint: Endpoint): RunResult {
+  return {
+    endpoint,
+    status: 0,
+    ms: 0,
+    body: null,
+    rateLimit: { limit: null, window: null, retryAfter: null },
+    sentToken: false,
+  };
+}
+
+const panelTitle = "text-xl font-semibold leading-[1.35] tracking-[-0.01em]";
+
 export function PlaygroundClient() {
   const [selected, setSelected] = useState<Endpoint>(ENDPOINTS[0]);
   const [running, setRunning] = useState(false);
@@ -79,6 +94,12 @@ export function PlaygroundClient() {
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
   const [tripReport, setTripReport] = useState<string | null>(null);
   const [tripping, setTripping] = useState(false);
+  const resultRef = useRef<HTMLDivElement>(null);
+
+  // On phones the response sits away from the demo buttons; bring it into view.
+  useEffect(() => {
+    if (result) resultRef.current?.scrollIntoView({ block: "nearest" });
+  }, [result]);
 
   // Expiry countdown for the demo token.
   useEffect(() => {
@@ -157,14 +178,7 @@ export function PlaygroundClient() {
         }
       }
     } catch {
-      setResult({
-        endpoint,
-        status: 0,
-        ms: 0,
-        body: "API unreachable — is it running?",
-        rateLimit: { limit: null, window: null, retryAfter: null },
-        sentToken: false,
-      });
+      setResult(unreachable(endpoint));
     } finally {
       setRunning(false);
     }
@@ -172,201 +186,201 @@ export function PlaygroundClient() {
 
   // Deliberately exhaust the fixed-window limiter and show the 429.
   async function tripLimiter() {
+    setSelected(WHOAMI);
     setTripping(true);
     setTripReport(null);
     const max = 30;
     for (let i = 1; i <= max; i++) {
       try {
-        const r = await run({ method: "GET", path: "/api/whoami", note: "" });
+        const r = await run(WHOAMI);
         if (r.status === 429) {
           setResult(r);
           setTripReport(
-            `Hit 429 on request #${i} — the limiter did its job. Retry-After: ${r.rateLimit.retryAfter}s. Your quota resets with the window; the playground shares it.`,
+            `Request ${i} was refused with a 429, so the limit works. You can send more in ${r.rateLimit.retryAfter ?? "a few"} seconds.`,
           );
           setTripping(false);
           return;
         }
       } catch {
-        break;
+        setResult(unreachable(WHOAMI));
+        setTripping(false);
+        return;
       }
     }
     setTripReport(
-      `Fired ${max} requests without a 429 — the window may have just reset. Run it again.`,
+      `${max} requests went through without reaching the limit. The count may have just reset, so try again.`,
     );
     setTripping(false);
   }
 
   return (
-    <div className="mt-10 grid gap-8 lg:grid-cols-[380px_minmax(0,1fr)]">
-      {/* ── Left: endpoint picker + demos ── */}
-      <div>
-        <h2 className="mb-3 font-mono text-sm font-semibold text-text-dim">
-          {"// endpoints"}
-        </h2>
-        <ul className="border border-border bg-surface">
-          {ENDPOINTS.map((e) => (
-            <li key={`${e.method} ${e.path}`} className="border-b border-border last:border-b-0">
-              <button
-                onClick={() => {
-                  setSelected(e);
-                  setResult(null);
-                }}
-                className={`flex w-full cursor-pointer items-baseline gap-2 px-3 py-2.5 text-left font-mono text-sm transition-colors hover:bg-bg ${
-                  selected.path === e.path && selected.method === e.method
-                    ? "bg-bg"
-                    : ""
-                }`}
+    <div className="mt-10 grid gap-x-12 gap-y-12 lg:grid-cols-[380px_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
+      <section className="min-w-0">
+        <h2 className={panelTitle}>1. Choose a request</h2>
+        <ul className="mt-4 overflow-hidden rounded-md border border-border">
+          {ENDPOINTS.map((e) => {
+            const active = selected.path === e.path && selected.method === e.method;
+            return (
+              <li
+                key={`${e.method} ${e.path}`}
+                className="border-b border-border last:border-b-0"
               >
-                <span
-                  className={`w-11 shrink-0 text-xs font-semibold ${
-                    e.method === "GET" ? "text-accent" : "text-warn"
+                <button
+                  aria-pressed={active}
+                  onClick={() => {
+                    setSelected(e);
+                    setResult(null);
+                  }}
+                  className={`block w-full cursor-pointer px-4 py-2.5 text-left transition-colors ${
+                    active ? "bg-accent text-white" : "hover:bg-surface"
                   }`}
                 >
-                  {e.method}
-                </span>
-                <span className="flex-1">
-                  {e.path}
-                  <span className="mt-0.5 block font-sans text-xs text-text-dim">
+                  <span className="block text-base font-semibold leading-[1.4]">
                     {e.note}
                   </span>
-                </span>
-              </button>
-            </li>
-          ))}
+                  <span
+                    className={`block break-all font-mono text-sm ${
+                      active ? "" : "text-text-dim"
+                    }`}
+                  >
+                    {e.method} {e.path}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
         </ul>
+      </section>
 
-        {/* Auth demo — the three-click JWT lesson */}
-        <h2 className="mt-8 mb-3 font-mono text-sm font-semibold text-text-dim">
-          {"// auth demo — three clicks"}
-        </h2>
-        <div className="space-y-3 border border-border bg-surface p-4 font-mono text-sm">
-          <p className="font-sans text-xs leading-relaxed text-text-dim">
-            ① call <span className="font-mono">/api/secret</span> → 401 · ②
-            get a token · ③ call it again → 200 with your claims. That
-            contrast is JWT issuance, validation, and claims in one flow.
+      <section className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <h2 className={panelTitle}>2. Send it</h2>
+        <div className="mt-4 rounded-md bg-surface p-5">
+          <code className="block break-words font-mono text-sm leading-relaxed">
+            {curl}
+          </code>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Button onClick={() => handleRun(selected)} disabled={running}>
+              {running ? "Sending…" : "Send request"}
+            </Button>
+            <CopyButton text={curl} label="Copy command" />
+          </div>
+        </div>
+
+        <div ref={resultRef} className="scroll-my-6 pt-10">
+          <h2 className={panelTitle}>3. Read the response</h2>
+          <div aria-live="polite" className="mt-4">
+            {!result && (
+              <p className="rounded-md border border-border p-5 text-text-dim">
+                The answer from the API will appear here, with how long it took.
+              </p>
+            )}
+            {result?.status === 0 && <Unreachable />}
+            {result && result.status !== 0 && <Response result={result} />}
+          </div>
+        </div>
+      </section>
+
+      <section className="min-w-0 lg:col-start-1 lg:row-start-2">
+        <h2 className={panelTitle}>Two things to try</h2>
+
+        <div className="mt-4 border-t border-border py-[22px]">
+          <h3 className="font-semibold">Get past a locked door</h3>
+          <p className="mt-1 text-pretty text-text-dim">
+            One address refuses everyone without a token. Try it, get a token,
+            then try again.
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-3">
             <Button
               variant="ghost"
               onClick={() => handleRun(SECRET)}
               disabled={running}
             >
-              ① GET /api/secret
+              {token ? "Try with the token" : "Try without a token"}
             </Button>
             <Button
               variant="ghost"
               onClick={() => handleRun(AUTH_TOKEN)}
               disabled={running}
             >
-              ② get demo token
+              {token ? "Get a new token" : "Get a token"}
             </Button>
           </div>
           {token && secondsLeft !== null && (
-            <div className="border border-border bg-bg p-3 text-xs">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-accent">token armed</span>
-                <span className={secondsLeft < 60 ? "text-warn" : "text-text-dim"}>
-                  expires in {Math.floor(secondsLeft / 60)}m {secondsLeft % 60}s
-                </span>
-              </div>
-              <div className="mt-2 break-all text-text-dim">
-                {token.raw.slice(0, 48)}…
-              </div>
-              <div className="mt-2 text-text-dim">decoded claims:</div>
-              <pre className="mt-1 overflow-x-auto whitespace-pre text-text">
+            <div className="mt-4 rounded-md bg-surface p-4 text-[15px]">
+              <p>
+                <span className="font-semibold">You have a token.</span> It
+                expires in {Math.floor(secondsLeft / 60)}m {secondsLeft % 60}s
+                and says:
+              </p>
+              <pre className="mt-2 overflow-x-auto font-mono text-[13px] leading-relaxed text-text-dim">
                 {JSON.stringify(token.claims, null, 2)}
               </pre>
-              <p className="mt-2 font-sans text-text-dim">
-                Now re-run ① — the same endpoint answers 200.
-              </p>
             </div>
           )}
         </div>
 
-        {/* Rate limiter demo */}
-        <h2 className="mt-8 mb-3 font-mono text-sm font-semibold text-text-dim">
-          {"// rate limiter — trip it on purpose"}
-        </h2>
-        <div className="space-y-3 border border-border bg-surface p-4">
-          <p className="font-sans text-xs leading-relaxed text-text-dim">
-            The API allows a fixed window of requests per IP. This fires
-            requests until one comes back <span className="font-mono text-warn">429</span> —
-            the headers and <span className="font-mono">Retry-After</span> are
-            the feature, not a bug.
+        <div className="border-t border-border py-[22px]">
+          <h3 className="font-semibold">Send too many requests</h3>
+          <p className="mt-1 text-pretty text-text-dim">
+            The API limits how many requests each visitor can send. This sends
+            up to 30 quickly, until one is refused.
           </p>
-          <Button variant="ghost" onClick={tripLimiter} disabled={tripping || running}>
-            {tripping ? "firing…" : "trip the limiter"}
-          </Button>
-          {tripReport && (
-            <p className="font-sans text-xs leading-relaxed text-warn">{tripReport}</p>
-          )}
-        </div>
-      </div>
-
-      {/* ── Right: request + live response ── */}
-      <div>
-        <h2 className="mb-3 font-mono text-sm font-semibold text-text-dim">
-          {"// request"}
-        </h2>
-        <div className="flex flex-wrap items-center gap-3 border border-border bg-surface p-4">
-          <code className="min-w-0 flex-1 break-all font-mono text-sm text-text">
-            {curl}
-          </code>
-          <CopyButton text={curl} label="copy curl" />
-          <Button onClick={() => handleRun(selected)} disabled={running}>
-            {running ? "running…" : "run ▸"}
-          </Button>
-        </div>
-
-        <h2 className="mt-8 mb-3 font-mono text-sm font-semibold text-text-dim">
-          {"// response"}
-        </h2>
-        <div aria-live="polite">
-        {result ? (
-          <div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border border-b-0 border-border bg-surface px-4 py-3 font-mono text-sm">
-              <Badge tone={statusTone(result.status)}>
-                {result.status === 0 ? "ERR" : result.status}
-              </Badge>
-              <span className="text-text-dim">{result.ms}ms</span>
-              {result.sentToken && <Badge tone="accent">Bearer sent</Badge>}
-              {result.rateLimit.limit && (
-                <span className="text-xs text-text-dim">
-                  X-RateLimit-Limit: <span className="text-text">{result.rateLimit.limit}</span>
-                  {" · "}X-RateLimit-Window:{" "}
-                  <span className="text-text">{result.rateLimit.window}</span>
-                </span>
-              )}
-              {result.rateLimit.retryAfter && (
-                <span className="text-xs text-warn">
-                  Retry-After: {result.rateLimit.retryAfter}s
-                </span>
-              )}
-            </div>
-            {typeof result.body === "string" ? (
-              <pre className="overflow-x-auto border border-border bg-surface p-4 font-mono text-sm text-err">
-                {result.body}
-              </pre>
-            ) : (
-              <JsonViewer data={result.body as never} />
-            )}
-            {result.endpoint.path === "/api/secret" && result.status === 401 && (
-              <p className="mt-3 font-sans text-sm leading-relaxed text-text-dim">
-                <span className="text-err">401</span> — exactly right. No token,
-                no entry. Click{" "}
-                <span className="font-mono text-accent">② get demo token</span>{" "}
-                and run it again.
-              </p>
-            )}
+          <div className="mt-4">
+            <Button variant="ghost" onClick={tripLimiter} disabled={tripping || running}>
+              {tripping ? "Sending…" : "Reach the limit"}
+            </Button>
           </div>
-        ) : (
-          <p className="border border-border bg-surface p-4 font-mono text-sm text-text-dim">
-            Pick an endpoint and hit run — the response, latency, and real
-            rate-limit headers land here.
-          </p>
-        )}
+          {tripReport && (
+            <p aria-live="polite" className="mt-3 text-pretty font-semibold">
+              {tripReport}
+            </p>
+          )}
         </div>
-      </div>
+      </section>
     </div>
+  );
+}
+
+function Unreachable() {
+  return (
+    <div className="rounded-md border border-border p-5">
+      <p className="font-semibold">The API isn&apos;t answering right now</p>
+      <p className="mt-1 text-pretty text-text-dim">
+        It may be restarting, or your connection may have dropped. Please try
+        again in a minute. The rest of this site works without it.
+      </p>
+    </div>
+  );
+}
+
+function Response({ result }: { result: RunResult }) {
+  const { limit, window: limitWindow, retryAfter } = result.rateLimit;
+  return (
+    <>
+      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[15px] text-text-dim">
+        <Badge tone={statusTone(result.status)}>{result.status}</Badge>
+        <span>{result.ms} ms</span>
+        {result.sentToken && <span>Token sent</span>}
+        {limit && (
+          <span>
+            Limit: {limit} requests{limitWindow && ` per ${limitWindow}`}
+          </span>
+        )}
+        {retryAfter && <span className="text-warn">Try again in {retryAfter}s</span>}
+      </div>
+      {result.endpoint.path === "/api/secret" && result.status === 401 && (
+        <p className="mb-3 text-pretty">
+          Refused, which is right: you have no token yet. Choose{" "}
+          <span className="font-semibold">Get a token</span>, then try again.
+        </p>
+      )}
+      {typeof result.body === "string" ? (
+        <pre className="overflow-x-auto rounded-md bg-surface p-4 font-mono text-sm">
+          {result.body || "(empty response)"}
+        </pre>
+      ) : (
+        <JsonViewer data={result.body as never} />
+      )}
+    </>
   );
 }

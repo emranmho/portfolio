@@ -42,11 +42,6 @@ export const metadata: Metadata = {
   },
   description:
     "Software Engineer (Site Reliability) building and running .NET systems on Azure. Co-founder of SoftRitual. Based in Dhaka, Bangladesh.",
-  alternates: {
-    types: {
-      "application/rss+xml": "/feed.xml",
-    },
-  },
   openGraph: {
     siteName: "emran.blog",
     type: "website",

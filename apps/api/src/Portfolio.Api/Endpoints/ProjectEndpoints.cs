@@ -12,7 +12,7 @@ public static class ProjectEndpoints
                 Results.Ok(await projects.GetAllAsync(stack, ct)))
             .WithName("ListProjects")
             .WithSummary("List projects")
-            .WithDescription("Optional ?stack= filter (case-insensitive), e.g. ?stack=go or ?stack=dotnet.");
+            .WithDescription("Projects with a topPosition come first, in that order. Optional ?stack= filter (case-insensitive), e.g. ?stack=go or ?stack=dotnet.");
 
         group.MapGet("/{slug}", async (string slug, IProjectReader projects, CancellationToken ct) =>
             {

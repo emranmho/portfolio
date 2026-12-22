@@ -1,6 +1,6 @@
 ---
 name: "StockLine"
-summary: "Modernization of our lot-based inventory system, which I led in a 2-person team."
+summary: "An inventory system for our stock business. I led its modernization in a two-person team: all nine feature areas moved from a legacy ASP.NET MVC app to a .NET 10 API and a React front end on PostgreSQL."
 stack: [dotnet, csharp, react, typescript, postgresql, efcore, docker, clean-architecture, rest-api, playwright]
 repoUrl:
 liveUrl:

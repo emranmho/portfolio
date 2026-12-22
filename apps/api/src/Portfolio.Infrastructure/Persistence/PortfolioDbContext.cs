@@ -27,6 +27,11 @@ public sealed class PortfolioDbContext(DbContextOptions<PortfolioDbContext> opti
                     v => JsonSerializer.Serialize(v, JsonSerializerOptions.Default),
                     v => JsonSerializer.Deserialize<List<string>>(v, JsonSerializerOptions.Default) ?? new List<string>())
                 .Metadata.SetValueComparer(stringListComparer);
+            // Always read and replaced as a whole, so one JSON column is enough.
+            e.Property(p => p.Details)
+                .HasConversion(
+                    v => JsonSerializer.Serialize(v, JsonSerializerOptions.Default),
+                    v => JsonSerializer.Deserialize<ProjectDetails>(v, JsonSerializerOptions.Default));
         });
 
         modelBuilder.Entity<Article>(e =>

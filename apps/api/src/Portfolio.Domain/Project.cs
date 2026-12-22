@@ -13,4 +13,10 @@ public sealed class Project
     public string? LiveUrl { get; set; }
     public bool Featured { get; set; }
     public int SortOrder { get; set; }
+
+    /// <summary>Place among the main projects (1 is first); null for the smaller ones.</summary>
+    public int? TopPosition { get; set; }
+
+    /// <summary>Null for projects without a written story.</summary>
+    public ProjectDetails? Details { get; set; }
 }

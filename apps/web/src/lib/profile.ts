@@ -6,8 +6,8 @@ export const profile = {
   email: "mhoemran@gmail.com",
   linkedin: "https://www.linkedin.com/in/emranmho",
   github: "https://github.com/emranmho",
-  // Set to "/resume.pdf" once a web copy (no phone number, no street address)
-  // is in public/. The Resume buttons stay hidden while this is null.
+  // Set to "/Mohammodullah-Emran-Resume.pdf" once the corrected PDF is in public/;
+  // the Resume buttons stay hidden until then.
   resumeHref: null as string | null,
 };
 
@@ -69,9 +69,10 @@ export const jobs: Job[] = [
     company: "SoftRitual",
     role: "Co-Founder & Lead Engineer, part-time",
     dates: "Dec 2025 – Present",
-    summary: "I lead a three-person team that builds and runs its own products.",
+    summary:
+      "My own company. Three friends and I work on it part-time, building and running our own products.",
     result: "Two live products, including a shop with 180–200 orders a month.",
-    location: "Dhaka, part-time",
+    location: "Dhaka, Bangladesh",
     details: [
       {
         title: "Two live products",
@@ -140,190 +141,3 @@ export const jobs: Job[] = [
     end: 6,
   },
 ];
-
-export interface DiagramBox {
-  title: string;
-  note: string;
-  highlight?: boolean;
-}
-
-export interface DiagramSpec {
-  label: string;
-  /** Rows of boxes, joined by arrows from top to bottom. */
-  rows: DiagramBox[][];
-}
-
-export interface Work {
-  /** Anchor on the work page. */
-  slug: string;
-  company: string;
-  title: string;
-  description: string;
-  stat?: { value: string; size: "large" | "medium" };
-  result: string;
-  /** The live product, when it is public. */
-  live?: { href: string; label: string };
-  diagram: DiagramSpec;
-  role: string;
-  builtWith: string;
-  details: Point[];
-}
-
-export const work: Work[] = [
-  {
-    slug: "okta-migration",
-    company: "ReliSource",
-    title: "Okta migration",
-    description:
-      "A clinical-research platform needed a new sign-in provider without losing a single account. I led the migration and built the batch system behind it, so a failed step could be retried safely.",
-    stat: { value: "60,000+", size: "large" },
-    result: "accounts moved in one run, with zero data loss",
-    diagram: {
-      label:
-        "Accounts go from the old sign-in through a batch system with safe retries to Okta",
-      rows: [
-        [{ title: "Old sign-in", note: "60,000+ accounts" }],
-        [{ title: "Batch system", note: "retries safely", highlight: true }],
-        [{ title: "Okta", note: "zero lost" }],
-      ],
-    },
-    role: "Led the migration, built the system",
-    builtWith: ".NET 10, Dapper, Polly, OAuth 2.0",
-    details: [
-      {
-        title: "Sending an account twice does no harm",
-        text: "When a request fails halfway, you often can't tell whether it arrived. Processing is repeatable, so any account can safely be sent again.",
-      },
-      {
-        title: "Temporary failures are retried",
-        text: "The batch system waits and tries again, so a brief network or service problem doesn't stop the run.",
-      },
-      {
-        title: "Access tokens are reused",
-        text: "The system signs in to Okta as an application and keeps its token, instead of asking for a new one with every request.",
-      },
-    ],
-  },
-  {
-    slug: "clothstore",
-    company: "SoftRitual",
-    title: "ClothStore",
-    description:
-      "The shop and back office for AHD Apparels, a cash-on-delivery business. I lead the three-person team and wrote most of the code. If a customer taps twice on a slow connection, they still get one order.",
-    stat: { value: "180–200", size: "medium" },
-    result: "orders a month, live since July 2026",
-    live: { href: "https://ahdapparels.store", label: "Visit ahdapparels.store" },
-    diagram: {
-      label: "Two identical checkout requests produce one order",
-      rows: [
-        [
-          { title: "Checkout", note: "first tap" },
-          { title: "Checkout", note: "second tap" },
-        ],
-        [{ title: "One order", note: "never a duplicate", highlight: true }],
-      ],
-    },
-    role: "Lead a team of three, wrote most of the code",
-    builtWith: ".NET 10, PostgreSQL, Next.js, Docker",
-    details: [
-      {
-        title: "One order, even with two taps",
-        text: "A repeated checkout request returns the original order instead of creating a second one.",
-      },
-      {
-        title: "Stock and coupons stay correct",
-        text: "When two customers order at the same moment, they can't both take the last item or the same coupon.",
-      },
-      {
-        title: "Staff access changes at once",
-        text: "There are 65 separate permissions, checked live, so removing someone's access takes effect immediately.",
-      },
-      {
-        title: "Tested before every release",
-        text: "850+ automated tests, with releases automated through GitHub Actions and Docker.",
-      },
-    ],
-  },
-  {
-    slug: "lendr",
-    company: "SoftRitual",
-    title: "LendR",
-    description:
-      "A web and Android app for money lent between people. Both sides confirm each loan, and two payments at the same moment can never exceed the balance. I lead the build.",
-    result: "85 active users, with a Google Play release planned.",
-    diagram: {
-      label: "Lender and borrower both confirm one shared record",
-      rows: [
-        [
-          { title: "Lender", note: "confirms" },
-          { title: "Borrower", note: "confirms" },
-        ],
-        [{ title: "One record", note: "shared by both", highlight: true }],
-      ],
-    },
-    role: "Lead the build",
-    builtWith: ".NET 10, PostgreSQL, React, Android",
-    details: [
-      {
-        title: "Both people agree on every loan",
-        text: "The other person approves or rejects each loan, and either side can record part payments.",
-      },
-      {
-        title: "Payments can't exceed the balance",
-        text: "Even if two payments are made at the same moment, together they can't come to more than is owed.",
-      },
-      {
-        title: "Sign in with a password, Google or fingerprint",
-        text: "Device tokens change with use, and a reused token is detected.",
-      },
-      {
-        title: "One codebase for web and Android",
-        text: "Both come from the same React and TypeScript code, backed by 1,300+ automated tests.",
-      },
-    ],
-  },
-];
-
-export const writing = [
-  {
-    href: "/writing/cutting-sql-server-query-time-40-percent",
-    title: "How I cut SQL Server query time 40%",
-    summary:
-      "A slow query in production: reading the real execution plan, finding the cause and proving the fix. July 2026.",
-  },
-  {
-    href: "/writing/how-this-portfolio-works",
-    title: "How this portfolio works",
-    summary:
-      "The choices behind this site, including what I decided not to build. July 2026.",
-  },
-];
-
-export const otherWork = [
-  {
-    title: "StockLine",
-    text: "An inventory system for our stock business. I led its modernization in a two-person team: all nine feature areas moved from a legacy ASP.NET MVC app to a .NET 10 API and a React front end on PostgreSQL.",
-  },
-  {
-    title: "Cleanout",
-    text: "A small command-line tool, written in Go, that deletes old temp and log files. I built it to learn Go.",
-    href: "https://github.com/emranmho/cleanout",
-  },
-];
-
-export const skills = [
-  { label: "Backend", value: "C#, .NET 10 and 8, ASP.NET Core, Entity Framework Core, Dapper" },
-  { label: "Cloud and releases", value: "Azure, Docker, Azure DevOps, GitHub Actions" },
-  { label: "Databases", value: "SQL Server, PostgreSQL, query tuning and indexing" },
-  { label: "Reliability", value: "New Relic, Application Insights, Seq, Polly, incident response" },
-  { label: "Security", value: "OAuth 2.0, Okta, JWT, role-based access" },
-  { label: "Frontend and testing", value: "React, Next.js, TypeScript, xUnit, Playwright" },
-];
-
-export const education = {
-  degree: "B.Sc. in Computer Science & Engineering",
-  school: "American International University-Bangladesh (AIUB)",
-  detail: "2019 – 2022, GPA 3.63 out of 4.00",
-  certificate: "New Relic Verified Foundation",
-  certificateDetail: "New Relic, December 2026, valid until December 2028",
-};

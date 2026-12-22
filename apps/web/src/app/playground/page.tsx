@@ -1,30 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHeader, textLink } from "@/components/layout-blocks";
 import { PlaygroundClient } from "./playground-client";
 
 export const metadata: Metadata = {
   title: "Playground",
   description:
-    "Operate the API from the browser: live responses, real rate-limit headers, and a three-click JWT demo.",
+    "Send real requests to the API behind this site: live responses, a sign-in token demo and a working rate limit.",
 };
 
 export default function PlaygroundPage() {
   return (
-    <div className="pb-24 pt-8">
-      <header className="max-w-2xl">
-        <Link
-          href="/writing/how-this-portfolio-works"
-          className="text-text-dim hover:text-accent"
-        >
-          ← How this site is built
+    <div className="pb-24">
+      <PageHeader title="Playground">
+        Send real requests to the API behind this site and see exactly what comes back. Nothing here is simulated.
+      </PageHeader>
+      <p className="mt-4">
+        <Link href="/status" className={`inline-flex min-h-11 items-center ${textLink}`}>
+          See live status
         </Link>
-        <h1 className="mt-2 text-[40px] font-semibold leading-[1.1] tracking-[-0.035em]">Playground</h1>
-        <p className="mt-3 leading-relaxed text-text-dim">
-          Every request below hits the real production API from your browser —
-          same rate limiter, same JWT validation, same metrics middleware that
-          feeds <span className="font-mono">/status</span>. Nothing is mocked.
-        </p>
-      </header>
+      </p>
       <PlaygroundClient />
     </div>
   );

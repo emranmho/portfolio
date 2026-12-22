@@ -12,7 +12,8 @@ public sealed class EfProjectReader(PortfolioDbContext db) : IProjectReader
     {
         // Stack is a JSON-serialized column; the dataset is tiny, filter in memory.
         var projects = await db.Projects.AsNoTracking()
-            .OrderBy(p => p.SortOrder).ThenBy(p => p.Name)
+            .OrderBy(p => p.TopPosition == null).ThenBy(p => p.TopPosition)
+            .ThenBy(p => p.SortOrder).ThenBy(p => p.Name)
             .ToListAsync(ct);
 
         if (!string.IsNullOrWhiteSpace(stack))
@@ -31,5 +32,5 @@ public sealed class EfProjectReader(PortfolioDbContext db) : IProjectReader
     }
 
     private static ProjectDto ToDto(Project p) =>
-        new(p.Slug, p.Name, p.Summary, p.Description, p.DescriptionHtml, p.Stack, p.RepoUrl, p.LiveUrl, p.Featured);
+        new(p.Slug, p.Name, p.Summary, p.Description, p.DescriptionHtml, p.Stack, p.RepoUrl, p.LiveUrl, p.Featured, p.TopPosition, p.Details);
 }

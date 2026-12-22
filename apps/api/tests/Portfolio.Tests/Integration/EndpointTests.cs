@@ -54,6 +54,16 @@ public class EndpointTests(ApiFactory factory) : IClassFixture<ApiFactory>
     }
 
     [Fact]
+    public async Task Projects_with_a_top_position_come_before_the_rest()
+    {
+        var projects = await _client.GetFromJsonAsync<JsonElement>("/api/projects");
+
+        projects[0].GetProperty("slug").GetString().Should().Be("test-project");
+        projects[0].GetProperty("topPosition").GetInt32().Should().Be(1);
+        projects[1].GetProperty("topPosition").ValueKind.Should().Be(JsonValueKind.Null);
+    }
+
+    [Fact]
     public async Task Projects_stack_filter_is_case_insensitive()
     {
         var projects = await _client.GetFromJsonAsync<JsonElement>("/api/projects?stack=GO");
@@ -70,6 +80,20 @@ public class EndpointTests(ApiFactory factory) : IClassFixture<ApiFactory>
         project.GetProperty("name").GetString().Should().Be("Test Project");
         project.GetProperty("stack").EnumerateArray().Select(s => s.GetString())
             .Should().Contain("dotnet");
+    }
+
+    [Fact]
+    public async Task Project_details_come_through_from_the_content_file()
+    {
+        var project = await _client.GetFromJsonAsync<JsonElement>("/api/projects/test-project");
+        var other = await _client.GetFromJsonAsync<JsonElement>("/api/projects/go-project");
+
+        var details = project.GetProperty("details");
+        details.GetProperty("company").GetString().Should().Be("Test Co");
+        details.GetProperty("stat").GetProperty("value").GetString().Should().Be("42");
+        details.GetProperty("diagram").GetProperty("rows")[1][0].GetProperty("highlight").GetBoolean().Should().BeTrue();
+        details.GetProperty("points")[0].GetProperty("text").GetString().Should().Be("Why it matters");
+        other.GetProperty("details").ValueKind.Should().Be(JsonValueKind.Null);
     }
 
     [Fact]

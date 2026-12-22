@@ -13,11 +13,14 @@ const base =
 export function Button({
   href,
   variant = "solid",
+  download,
   children,
   ...rest
 }: {
   href?: string;
   variant?: Variant;
+  /** Save the linked file instead of opening it. */
+  download?: boolean;
   children: React.ReactNode;
 } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   const className = `${base} ${styles[variant]}`;
@@ -32,7 +35,7 @@ export function Button({
       );
     }
     return (
-      <a href={href} aria-label={label} className={className}>
+      <a href={href} download={download} aria-label={label} className={className}>
         {children}
       </a>
     );

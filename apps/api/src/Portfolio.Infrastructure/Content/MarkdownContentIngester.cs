@@ -90,6 +90,8 @@ public sealed class MarkdownContentIngester(
                 project.LiveUrl = fm.LiveUrl;
                 project.Featured = fm.Featured;
                 project.SortOrder = fm.Order;
+                project.TopPosition = fm.TopPosition;
+                project.Details = fm.Details;
 
                 seen.Add(slug);
             }

@@ -37,8 +37,8 @@ export function StatusClient({ initial }: { initial: MetricsSummary | null }) {
 
   if (!metrics) {
     return (
-      <p className="mt-10 border border-border bg-surface p-4 font-mono text-sm text-err">
-        /api/metrics unreachable — which is itself a status report.
+      <p className="mt-10 border border-border bg-surface p-4">
+        The API isn&apos;t answering right now. Please try again in a minute.
       </p>
     );
   }
@@ -46,9 +46,7 @@ export function StatusClient({ initial }: { initial: MetricsSummary | null }) {
   return (
     <div className="mt-10">
       <div className="mb-4 flex items-baseline justify-between">
-        <h2 className="font-mono text-sm font-semibold text-text-dim">
-          {"// live from /api/metrics — refreshes every 30s"}
-        </h2>
+        <h2 className="text-xl font-semibold">Right now</h2>
         {updatedAt && (
           <span className="font-mono text-xs text-text-dim">
             updated {updatedAt.toLocaleTimeString()}

@@ -1,6 +1,6 @@
 ---
 name: "Cleanout"
-summary: "Cross-platform cleanup CLI in Go. Built to learn Go."
+summary: "A small command-line tool, written in Go, that deletes old temp and log files. I built it to learn Go."
 stack: [go, cli]
 repoUrl: "https://github.com/emranmho/cleanout"
 liveUrl:

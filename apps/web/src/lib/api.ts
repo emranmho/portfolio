@@ -32,6 +32,28 @@ export interface Health {
   uptimeSeconds: number;
 }
 
+export interface DiagramBox {
+  title: string;
+  note: string;
+  highlight: boolean;
+}
+
+export interface Diagram {
+  label: string;
+  /** Rows of boxes, joined by arrows from top to bottom. */
+  rows: DiagramBox[][];
+}
+
+export interface ProjectDetails {
+  company: string;
+  role: string;
+  builtWith: string;
+  stat: { value: string; large: boolean } | null;
+  result: string;
+  diagram: Diagram | null;
+  points: { title: string; text: string }[];
+}
+
 export interface Project {
   slug: string;
   name: string;
@@ -42,20 +64,9 @@ export interface Project {
   repoUrl: string | null;
   liveUrl: string | null;
   featured: boolean;
-}
-
-export interface ArticleSummary {
-  slug: string;
-  title: string;
-  summary: string;
-  publishedAtUtc: string;
-  tags: string[];
-  readingTimeMinutes: number;
-}
-
-export interface ArticleDetail extends ArticleSummary {
-  html: string;
-  rawMarkdown: string;
+  /** Place among the main projects (1 is first); null for the smaller ones. */
+  topPosition: number | null;
+  details: ProjectDetails | null;
 }
 
 export interface EndpointMetrics {
@@ -129,7 +140,5 @@ export const api = {
   projects: (stack?: string) =>
     tryGet<Project[]>(`/api/projects${stack ? `?stack=${encodeURIComponent(stack)}` : ""}`),
   project: (slug: string) => tryGet<Project>(`/api/projects/${slug}`),
-  articles: () => tryGet<ArticleSummary[]>("/api/articles"),
-  article: (slug: string) => tryGet<ArticleDetail>(`/api/articles/${slug}`),
   metrics: () => tryGet<MetricsSummary>("/api/metrics", 30),
 };

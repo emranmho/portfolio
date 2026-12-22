@@ -1,3 +1,5 @@
+using Portfolio.Domain;
+
 namespace Portfolio.Application;
 
 public sealed record ProjectDto(
@@ -9,7 +11,9 @@ public sealed record ProjectDto(
     IReadOnlyList<string> Stack,
     string? RepoUrl,
     string? LiveUrl,
-    bool Featured);
+    bool Featured,
+    int? TopPosition,
+    ProjectDetails? Details);
 
 public sealed record ArticleSummaryDto(
     string Slug,

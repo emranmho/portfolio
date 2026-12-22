@@ -1,3 +1,4 @@
+using Portfolio.Domain;
 using YamlDotNet.Serialization;
 using YamlDotNet.Serialization.NamingConventions;
 
@@ -20,6 +21,8 @@ public sealed class ProjectFrontmatter
     public string? LiveUrl { get; set; }
     public bool Featured { get; set; }
     public int Order { get; set; }
+    public int? TopPosition { get; set; }
+    public ProjectDetails? Details { get; set; }
 }
 
 public static class FrontmatterParser

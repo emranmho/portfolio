@@ -1,6 +1,6 @@
 ---
-name: "emran.blog frontend"
-summary: "Next.js App Router frontend: server components, ISR, small hand-written components, no UI kit."
+name: "This website"
+summary: "The pages you are looking at, built with Next.js and TypeScript. They keep working even when the API is down."
 stack: [nextjs, typescript, tailwind]
 repoUrl: "https://github.com/emranmho/portfolio"
 liveUrl: "https://emran.blog"

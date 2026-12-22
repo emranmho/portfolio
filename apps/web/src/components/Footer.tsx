@@ -33,8 +33,7 @@ const contacts = [
 const links = [
   { href: "/experience", label: "Experience" },
   { href: "/work", label: "Work" },
-  { href: "/writing", label: "Writing" },
-  { href: "/writing/how-this-portfolio-works", label: "How this site is built" },
+  { href: "/playground", label: "Try the API" },
 ];
 
 export function Footer() {
@@ -52,7 +51,7 @@ export function Footer() {
             </p>
             {profile.resumeHref && (
               <div className="mt-[30px]">
-                <Button href={profile.resumeHref} aria-label="Download resume">
+                <Button href={profile.resumeHref} download aria-label="Download resume">
                   Resume
                   <DownloadIcon />
                 </Button>

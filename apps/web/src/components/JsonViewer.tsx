@@ -4,11 +4,10 @@ import { useState } from "react";
 
 type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 
-// Collapsible JSON tree — built for the /playground (Phase 4), also used
-// anywhere a raw API payload is shown.
+// Collapsible JSON tree for the playground's responses.
 export function JsonViewer({ data }: { data: Json }) {
   return (
-    <div className="overflow-x-auto border border-border bg-surface p-4 font-mono text-sm leading-relaxed">
+    <div className="overflow-x-auto rounded-md bg-surface p-4 font-mono text-sm leading-relaxed">
       <JsonNode value={data} depth={0} />
     </div>
   );
@@ -19,7 +18,7 @@ function JsonNode({ value, depth }: { value: Json; depth: number }) {
 
   if (value === null) return <span className="text-text-dim">null</span>;
   if (typeof value === "string")
-    return <span className="break-all text-accent">&quot;{value}&quot;</span>;
+    return <span className="text-accent [overflow-wrap:anywhere]">&quot;{value}&quot;</span>;
   if (typeof value === "number") return <span className="text-warn">{value}</span>;
   if (typeof value === "boolean")
     return <span className="text-warn">{String(value)}</span>;

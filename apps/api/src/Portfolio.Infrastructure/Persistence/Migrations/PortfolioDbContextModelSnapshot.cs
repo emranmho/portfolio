@@ -134,6 +134,9 @@ namespace Portfolio.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Details")
+                        .HasColumnType("TEXT");
+
                     b.Property<bool>("Featured")
                         .HasColumnType("INTEGER");
 
@@ -161,6 +164,9 @@ namespace Portfolio.Infrastructure.Persistence.Migrations
                     b.Property<string>("Summary")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<int?>("TopPosition")
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 

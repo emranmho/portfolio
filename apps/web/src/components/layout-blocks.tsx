@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { ArrowIcon } from "@/components/icons";
-import type { DiagramSpec } from "@/lib/profile";
+import type { Diagram as DiagramSpec, ProjectDetails } from "@/lib/api";
+import type { ProjectLink } from "@/lib/projects";
 
 export const textLink =
   "font-semibold text-accent underline decoration-1 underline-offset-4 hover:text-accent-hover";
@@ -127,6 +129,52 @@ export function Diagram({ label, rows }: DiagramSpec) {
           </div>
         </div>
       ))}
+    </div>
+  );
+}
+
+/** Row of a project's links; children come first. */
+export function ProjectLinks({
+  links,
+  children,
+}: {
+  links: ProjectLink[];
+  children?: React.ReactNode;
+}) {
+  if (links.length === 0 && !children) return null;
+  return (
+    <div className="mt-1 flex flex-wrap gap-x-6">
+      {children}
+      {links.map((l) => (
+        <Link
+          key={l.href}
+          href={l.href}
+          className={`inline-flex min-h-11 items-center ${textLink}`}
+        >
+          {l.label}
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+/** A project's main result, with its number above it when there is one. */
+export function ProjectResult({
+  stat,
+  result,
+}: Pick<ProjectDetails, "stat" | "result">) {
+  return (
+    <div>
+      {stat && (
+        <div
+          className={`mb-2 font-semibold leading-none tracking-[-0.04em] text-accent ${
+            stat.large ? "text-[clamp(52px,6vw,72px)]" : "text-[44px]"
+          }`}
+        >
+          {stat.value}
+        </div>
+      )}
+      <p className="font-semibold">{result}</p>
     </div>
   );
 }

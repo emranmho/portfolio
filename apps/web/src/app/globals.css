@@ -47,96 +47,12 @@ body {
   outline-offset: 2px;
 }
 
-/* ── Article prose (rendered by Markdig server-side) ───────────────── */
-.prose {
-  line-height: 1.75;
-  font-size: 1.0625rem;
-}
-.prose h1,
-.prose h2,
-.prose h3,
-.prose h4 {
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--text);
-  margin: 2rem 0 0.75rem;
-  line-height: 1.3;
-}
-.prose h1 { font-size: 1.75rem; }
-.prose h2 { font-size: 1.5rem; }
-.prose h3 { font-size: 1.1875rem; }
-.prose p { margin: 0 0 1.25rem; }
-.prose > :is(p, ul, ol, blockquote) { max-width: 66ch; }
-.prose a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.prose ul,
-.prose ol {
-  margin: 0 0 1.25rem;
-  padding-left: 1.5rem;
-}
-.prose ul { list-style: disc; }
-.prose ol { list-style: decimal; }
-.prose li { margin-bottom: 0.375rem; }
-.prose blockquote {
-  border-left: 2px solid var(--accent);
-  padding-left: 1rem;
-  color: var(--text-dim);
-  margin: 0 0 1.25rem;
-}
-.prose code {
-  font-family: var(--font-mono);
-  font-size: 0.875em;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 0.125rem 0.375rem;
-}
-.prose pre {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1rem;
-  overflow-x: auto;
-  margin: 0 0 1.5rem;
-  font-size: 0.875rem;
-}
-.prose pre code {
-  background: none;
-  border: none;
-  padding: 0;
-  font-size: inherit;
-}
-.prose pre.shiki {
-  background: var(--surface) !important;
-}
-.prose table {
-  display: block;
-  overflow-x: auto;
-  width: 100%;
-  border-collapse: collapse;
-  margin: 0 0 1.5rem;
-  font-size: 0.9375rem;
-}
-.prose th,
-.prose td {
-  border: 1px solid var(--border);
-  padding: 0.5rem 0.75rem;
-  text-align: left;
-}
-.prose th {
-  font-weight: 600;
-}
-.prose img {
-  max-width: 100%;
-  border-radius: 8px;
-}
-.prose > :first-child { margin-top: 0; }
+/* ── Project text (rendered from content/projects by the API) ──────── */
+.prose > * { max-width: 64ch; margin: 0 0 1.125rem; text-wrap: pretty; }
 .prose > :last-child { margin-bottom: 0; }
-.prose hr {
-  border: none;
-  border-top: 1px solid var(--border);
-  margin: 2rem 0;
-}
+.prose h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.prose ul { list-style: disc; padding-left: 1.5rem; }
+.prose ol { list-style: decimal; padding-left: 1.5rem; }
+.prose code { font-family: var(--font-mono); font-size: 0.9em; overflow-wrap: anywhere; }
+.prose pre { overflow-x: auto; padding: 1rem; border-radius: 6px; background: var(--surface); }

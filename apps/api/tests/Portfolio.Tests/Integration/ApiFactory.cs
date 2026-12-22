@@ -73,7 +73,20 @@ public class ApiFactory : WebApplicationFactory<Program>
             stack: [dotnet, sqlite]
             repoUrl: "https://example.com/repo"
             featured: true
-            order: 1
+            order: 9
+            topPosition: 1
+            details:
+              company: "Test Co"
+              result: "It works"
+              stat: { value: "42", large: true }
+              diagram:
+                label: "A to B"
+                rows:
+                  - [{ title: "A", note: "start" }]
+                  - [{ title: "B", note: "end", highlight: true }]
+              points:
+                - title: "Point"
+                  text: "Why it matters"
             ---
 
             Longer description.

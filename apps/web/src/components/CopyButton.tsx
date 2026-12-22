@@ -2,11 +2,10 @@
 
 import { useRef, useState } from "react";
 
-// Tiny copy-to-clipboard affordance used by the hero curl snippet and the
-// playground's copyable curl commands.
+// Copies the playground's curl commands.
 export function CopyButton({
   text,
-  label = "copy",
+  label = "Copy",
 }: {
   text: string;
   label?: string;
@@ -29,9 +28,9 @@ export function CopyButton({
     <button
       onClick={copy}
       aria-label={`Copy: ${text}`}
-      className="cursor-pointer rounded border border-border px-2 py-0.5 font-mono text-xs text-text-dim transition-colors hover:border-accent hover:text-accent"
+      className="min-h-12 cursor-pointer rounded border border-control px-[22px] font-semibold transition-colors hover:border-text"
     >
-      {copied ? "copied ✓" : label}
+      {copied ? "Copied" : label}
     </button>
   );
 }

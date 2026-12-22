@@ -1,6 +1,6 @@
 ---
-name: "emran.blog API"
-summary: "The .NET 10 API serving this site — content ingestion from git, custom metrics middleware, demo JWT flow, and honest trade-offs."
+name: "This website's API"
+summary: "The .NET API behind this website, which I built and look after. You can send it real requests from your browser, or see how it is performing right now."
 stack: [dotnet, csharp, efcore, sqlite, docker]
 repoUrl: "https://github.com/emranmho/portfolio"
 liveUrl: "https://api.emran.blog/docs"

@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/save-projects.mjs",
     "dev": "next dev",
+    "save-projects": "node scripts/save-projects.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { api } from "@/lib/api";
+import { PageHeader, textLink } from "@/components/layout-blocks";
 import { StatusClient } from "./status-client";
 
 export const metadata: Metadata = {
@@ -15,22 +16,16 @@ export default async function StatusPage() {
   const initial = await api.metrics();
 
   return (
-    <div className="pb-24 pt-8">
-      <header className="max-w-2xl">
-        <Link
-          href="/writing/how-this-portfolio-works"
-          className="text-text-dim hover:text-accent"
-        >
-          ← How this site is built
+    <div className="pb-24">
+      <PageHeader title="Status">
+        How the API behind this site is performing. It measures itself, so
+        errors and slow responses show up here too.
+      </PageHeader>
+      <p className="mt-4">
+        <Link href="/playground" className={`inline-flex min-h-11 items-center ${textLink}`}>
+          Try the API
         </Link>
-        <h1 className="mt-2 text-[40px] font-semibold leading-[1.1] tracking-[-0.035em]">Status</h1>
-        <p className="mt-3 leading-relaxed text-text-dim">
-          Every number below is measured by middleware in the API itself and
-          persisted to SQLite — no Prometheus, no Grafana, no vendor. If the
-          error rate is 0.3% because a crawler hit 404s, it says so. Honest
-          beats impressive.
-        </p>
-      </header>
+      </p>
       <StatusClient initial={initial} />
     </div>
   );
