@@ -19,7 +19,8 @@ export async function GET() {
     .map(
       (a) => `    <item>
       <title>${esc(a.title)}</title>
-      <link>${SITE}/notes/${a.slug}</link>
+      <link>${SITE}/writing/${a.slug}</link>
+      <!-- Keep the original /notes address: feed readers use it to spot new posts. -->
       <guid isPermaLink="true">${SITE}/notes/${a.slug}</guid>
       <description>${esc(a.summary)}</description>
       <pubDate>${new Date(a.publishedAtUtc).toUTCString()}</pubDate>
@@ -31,9 +32,9 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>emran.blog — notes</title>
-    <link>${SITE}/notes</link>
-    <description>War stories and architecture write-ups. Numbers over adjectives.</description>
+    <title>Mohammodullah Emran: writing</title>
+    <link>${SITE}/writing</link>
+    <description>Notes on production problems, performance and software design.</description>
     <language>en</language>
     <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml" />
 ${items}

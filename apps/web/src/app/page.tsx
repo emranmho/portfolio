@@ -7,6 +7,7 @@ import {
   LinkedInIcon,
   MailIcon,
 } from "@/components/icons";
+import { Diagram, textLink } from "@/components/layout-blocks";
 import {
   TIMELINE_START,
   jobs,
@@ -32,11 +33,22 @@ export default function HomePage() {
 const iconLink =
   "inline-flex size-12 items-center justify-center rounded border border-control transition-colors hover:border-text";
 
-function SectionTitle({ children }: { children: React.ReactNode }) {
+function SectionTitle({
+  children,
+  more,
+}: {
+  children: React.ReactNode;
+  more: { href: string; label: string };
+}) {
   return (
-    <h2 className="text-[32px] font-semibold leading-[1.15] tracking-[-0.025em]">
-      {children}
-    </h2>
+    <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+      <h2 className="text-[32px] font-semibold leading-[1.15] tracking-[-0.025em]">
+        {children}
+      </h2>
+      <Link href={more.href} className={textLink}>
+        {more.label}
+      </Link>
+    </div>
   );
 }
 
@@ -155,7 +167,9 @@ function Experience() {
 
   return (
     <section id="experience" className="scroll-mt-6 pb-24">
-      <SectionTitle>Experience</SectionTitle>
+      <SectionTitle more={{ href: "/experience", label: "Full experience" }}>
+        Experience
+      </SectionTitle>
       <ul className="mt-6">
         {jobs.map((job) => (
           <JobRow key={job.company} job={job} total={total} percent={percent} />
@@ -217,7 +231,9 @@ function JobRow({
 function SelectedWork() {
   return (
     <section id="work" className="scroll-mt-6 pb-24">
-      <SectionTitle>Selected work: three problems I solved</SectionTitle>
+      <SectionTitle more={{ href: "/work", label: "All work" }}>
+        Selected work: three problems I solved
+      </SectionTitle>
       <div className="mt-7 flex flex-col gap-5">
         {work.map((item) => (
           <WorkCard key={item.title} item={item} />
@@ -254,14 +270,22 @@ function WorkCard({ item }: { item: Work }) {
         <p className={`font-semibold ${item.stat ? "mt-2" : "mt-[22px]"}`}>
           {item.result}
         </p>
-        {item.link && (
-          <a
-            href={item.link.href}
-            className="mt-2.5 inline-flex min-h-11 items-center font-semibold text-accent underline decoration-1 underline-offset-4 hover:text-accent-hover"
+        <div className="mt-2.5 flex flex-wrap gap-x-6">
+          <Link
+            href={`/work#${item.slug}`}
+            className={`inline-flex min-h-11 items-center ${textLink}`}
           >
-            {item.link.label}
-          </a>
-        )}
+            How it works<span className="sr-only">: {item.title}</span>
+          </Link>
+          {item.live && (
+            <a
+              href={item.live.href}
+              className={`inline-flex min-h-11 items-center ${textLink}`}
+            >
+              {item.live.label}
+            </a>
+          )}
+        </div>
       </div>
       <div className="flex min-w-0 flex-[1_1_320px] items-center justify-center bg-surface px-[clamp(18px,3vw,36px)] py-8 max-sm:basis-full">
         <Diagram {...item.diagram} />
@@ -270,45 +294,12 @@ function WorkCard({ item }: { item: Work }) {
   );
 }
 
-function Diagram({ label, rows }: Work["diagram"]) {
-  return (
-    <div role="img" aria-label={label} className="flex w-full max-w-[400px] flex-col gap-2">
-      {rows.map((row, i) => (
-        <div key={i} className="contents">
-          {i > 0 && <ArrowIcon className="my-1 rotate-90 self-center" />}
-          <div className="flex gap-2.5">
-            {row.map((box, j) => (
-              <div
-                key={j}
-                className={`min-w-0 flex-1 rounded border px-2.5 py-4 text-center ${
-                  box.highlight
-                    ? "border-accent bg-accent text-white"
-                    : "border-[#b9bbbf] bg-bg"
-                }`}
-              >
-                <div className="text-[19px] font-semibold leading-[1.3] tracking-[-0.01em]">
-                  {box.title}
-                </div>
-                <div
-                  className={`mt-0.5 text-base leading-[1.35] ${
-                    box.highlight ? "" : "text-text-dim"
-                  }`}
-                >
-                  {box.note}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function Writing() {
   return (
     <section id="writing" className="scroll-mt-6 pb-20">
-      <SectionTitle>Writing</SectionTitle>
+      <SectionTitle more={{ href: "/writing", label: "All writing" }}>
+        Writing
+      </SectionTitle>
       <div className="mt-6">
         {writing.map((note) => (
           <article

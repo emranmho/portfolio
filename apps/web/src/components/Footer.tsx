@@ -31,10 +31,10 @@ const contacts = [
 ];
 
 const links = [
-  { href: "/#experience", label: "Experience" },
-  { href: "/#work", label: "Work" },
-  { href: "/#writing", label: "Writing" },
-  { href: "/notes/how-this-portfolio-works", label: "How this site is built" },
+  { href: "/experience", label: "Experience" },
+  { href: "/work", label: "Work" },
+  { href: "/writing", label: "Writing" },
+  { href: "/writing/how-this-portfolio-works", label: "How this site is built" },
 ];
 
 export function Footer() {

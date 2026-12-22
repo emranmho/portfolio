@@ -13,7 +13,7 @@ export default function PlaygroundPage() {
     <div className="pb-24 pt-8">
       <header className="max-w-2xl">
         <Link
-          href="/notes/how-this-portfolio-works"
+          href="/writing/how-this-portfolio-works"
           className="text-text-dim hover:text-accent"
         >
           ← How this site is built
